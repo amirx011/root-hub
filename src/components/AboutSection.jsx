@@ -28,8 +28,8 @@ export function AboutSection({ feed }) {
     rows: 380,
     storeLine: 660,
     storeType: 700,
-    storeOut: 1020,
-    cursor: 1180,
+    storeOut: 1060,
+    cursor: 1220,
   };
 
   return (

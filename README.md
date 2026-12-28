@@ -3,11 +3,11 @@
 **Software with roots.** Handmade apps by [@amirx011](https://github.com/amirx011) — direct downloads, honest release notes and source you can read.
 
 - **Live site:** https://amirx011.github.io/Root-Store/
-- **Apps:** [Darky for Android](https://github.com/amirx011/Darky-Android) · [infinit](https://github.com/amirx011/infinit) · [Darky for Linux](https://github.com/amirx011/Darky) · [Pixie PLM](https://github.com/amirx011/pixie-plm)
+- **Apps:** [Darky for Android](https://github.com/amirx011/Darky-Android) · [infinit](https://github.com/amirx011/infinit) · [Darky for Linux](https://github.com/amirx011/Darky)
 
 ## What's inside
 
-- **App catalogue** — flagship cards for Darky for Android and infinit, compact cards for Darky for Linux and Pixie PLM.
+- **App catalogue** — flagship cards for Darky for Android and infinit, with a full-width showcase for Darky for Linux.
 - **Release radar** — every release pulled from GitHub Releases, with a filter per app, search-free browsing, and download dialogs that group assets by platform (Android APKs, Linux/Windows builds, checksums and SBOMs).
 - **Download dialog** — an accessible native `<dialog>` with direct GitHub asset links, file sizes and recommended Linux packages first for Darky for Linux.
 - **English-only interface** — clean left-to-right layout with no language switcher.

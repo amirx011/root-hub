@@ -30,16 +30,6 @@
       "repo": "Darky",
       "path": "docs/screenshots/main.png",
       "sha256": "f7e3275f4d0169107d0568b76beb89fea403e8000e718177280f4ddeb962e4bb"
-    },
-    "icon-pixie.webp": {
-      "repo": "pixie-plm",
-      "path": "assets/background.jpg",
-      "sha256": "23be575a81edac792955517aead9fbc6aefbc325e614a5a0331563c473599f8e"
-    },
-    "pixie-wallpaper.webp": {
-      "repo": "pixie-plm",
-      "path": "assets/background.jpg",
-      "sha256": "23be575a81edac792955517aead9fbc6aefbc325e614a5a0331563c473599f8e"
     }
   }
 }

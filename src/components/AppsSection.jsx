@@ -3,52 +3,10 @@ import { PRODUCTS } from '../data/products.js';
 import { assetUrl, repoUrl } from '../lib/asset.js';
 import { formatDate, latestForProduct, prettyVersion } from '../lib/releases.js';
 import { trackSpotlight } from '../lib/spotlight.js';
-import { ArrowRight, ArrowUpRight, Download, Github } from './Icons.jsx';
+import { ArrowUpRight, Download, Github } from './Icons.jsx';
 import { Reveal } from './Reveal.jsx';
 
-function PixiePreview({ label }) {
-  const { t } = useI18n();
-  const clock = ['07', '41'];
-
-  return (
-    <div className="pixie-preview" role="img" aria-label={label}>
-      <img
-        className="pixie-preview__bg"
-        src={assetUrl('images/pixie-wallpaper.webp')}
-        alt=""
-        width="1200"
-        height="675"
-        loading="lazy"
-        decoding="async"
-      />
-      <div className="pixie-preview__veil" aria-hidden="true" />
-      <div className="pixie-preview__ui" aria-hidden="true">
-        <div className="pixie-preview__clock">
-          <span>{clock[0]}</span>
-          <span>{clock[1]}</span>
-        </div>
-        <div className="pixie-preview__card">
-          <span className="pixie-preview__avatar">A</span>
-          <span className="pixie-preview__who">
-            <b>{t('apps.pixieUser')}</b>
-            <small>{t('apps.pixieSession')}</small>
-          </span>
-          <span className="pixie-preview__go">
-            <ArrowRight size={14} />
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function ProductMedia({ product }) {
-  const { t } = useI18n();
-
-  if (product.media === 'pixie') {
-    return <PixiePreview label={t('apps.pixieAria')} />;
-  }
-
   return (
     <img
       className="app-card__image"
@@ -64,7 +22,6 @@ function ProductCard({ product, index, feed, onDownload }) {
   const { t } = useI18n();
   const latest = latestForProduct(feed, product.id);
   const githubUrl = repoUrl(product.repo);
-  const showPixieClass = product.media === 'pixie' ? ' app-card__media--pixie' : '';
 
   return (
     <Reveal
@@ -74,7 +31,7 @@ function ProductCard({ product, index, feed, onDownload }) {
       style={{ '--accent': product.accent }}
       onPointerMove={trackSpotlight}
     >
-      <div className={`app-card__media${showPixieClass}`}>
+      <div className="app-card__media">
         <ProductMedia product={product} />
         <div className="app-card__media-fade" aria-hidden="true" />
       </div>

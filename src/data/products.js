@@ -5,10 +5,10 @@ export const GITHUB_PROFILE = `https://github.com/${OWNER}`;
 export const SITE_REPO = `https://github.com/${OWNER}/Root-Store`;
 
 /**
- * The catalogue is intentionally ordered by hand: the two featured apps are
- * the flagships, the two compact cards are desktop essentials. Release data
- * (versions, dates, files, notes) comes live from GitHub; copy here is the
- * store's own editorial description of each app.
+ * The catalogue is intentionally ordered by hand: the two featured apps share
+ * the top row, with the Linux desktop terminal showcased full-width below.
+ * Release data (versions, dates, files, notes) comes live from GitHub; copy
+ * here is the store's own editorial description of each app.
  */
 export const PRODUCTS = [
 
@@ -66,7 +66,7 @@ export const PRODUCTS = [
     accent: '#dbe4f0',
     tone: 'slate',
     featured: false,
-    span: 'half',
+    span: 'full',
     releaseLimit: 6,
     category: 'Terminal emulator',
     tagline: 'A Linux terminal with nothing in the way.',
@@ -79,29 +79,6 @@ export const PRODUCTS = [
     icon: 'images/icon-darky.webp',
     media: 'images/darky-desktop.webp',
     mediaAlt: 'Darky terminal window on Linux running a cargo build and git log',
-  },
-  {
-    id: 'pixie-plm',
-    repo: 'pixie-plm',
-    name: 'Pixie PLM',
-    filterLabel: 'Pixie PLM',
-    accent: '#c8f24e',
-    tone: 'lime',
-    featured: false,
-    span: 'half',
-    releaseLimit: 0,
-    category: 'Login greeter · Linux',
-    tagline: 'A softer face for your login screen.',
-    description:
-      'A standalone greeter for KDE Plasma’s login stack: a stacked two-tone clock, accents pulled from your wallpaper, user and session pickers, and optional fingerprint sign-in.',
-    features: ['PySide6 + QML', 'Fingerprint sign-in', 'Plasma Login Manager'],
-    platforms: ['Linux'],
-    requirements: 'Plasma Login Manager · Python 3 · PySide6',
-    license: 'MIT',
-    icon: 'images/icon-pixie.webp',
-    media: 'pixie',
-    mediaAlt:
-      'Illustrative Pixie greeter with a two-tone stacked clock over a green forest wallpaper',
   },
 ];
 

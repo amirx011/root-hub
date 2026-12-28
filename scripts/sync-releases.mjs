@@ -72,20 +72,6 @@ const MEDIA = [
     resize: { width: 980, withoutEnlargement: true },
     quality: 82,
   },
-  {
-    out: 'icon-pixie.webp',
-    repo: 'pixie-plm',
-    path: 'assets/background.jpg',
-    resize: { width: 128, height: 128, fit: 'cover', position: 'centre' },
-    quality: 86,
-  },
-  {
-    out: 'pixie-wallpaper.webp',
-    repo: 'pixie-plm',
-    path: 'assets/background.jpg',
-    resize: { width: 1200, withoutEnlargement: true },
-    quality: 82,
-  },
 ];
 
 function sanitizeRelease(product, raw) {

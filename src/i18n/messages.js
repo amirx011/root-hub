@@ -2,7 +2,7 @@ export const messages = {
   meta: {
     title: 'Root Store — Software with roots',
     description:
-      'Four handcrafted apps from @amirx011: Darky for Android, infinit, Darky for Linux and Pixie PLM. Grab every build from the live release feed.',
+      'Three handcrafted apps from @amirx011: Darky for Android, infinit and Darky for Linux. Grab every build from the live release feed.',
   },
   a11y: {
     skip: 'Skip to content',
@@ -30,11 +30,11 @@ export const messages = {
     titleBefore: 'Software',
     titleMiddle: 'with',
     titleAccent: 'roots.',
-    lead: 'Tools I build and stand behind: a terminal that turns Android into a Debian workstation, a math companion that shows its reasoning, and Linux desktop utilities that simply work — no lock-in, no strings, nothing to rent.',
+    lead: 'Tools I build and stand behind: a terminal that turns Android into a Debian workstation, a math companion that shows its reasoning, and a Linux desktop terminal that simply works — no lock-in, no strings, nothing to rent.',
     primary: 'Explore apps',
     secondary: 'Latest releases',
     stats: [
-      { value: '04', label: 'apps' },
+      { value: '03', label: 'apps' },
       { value: '03', label: 'platforms' },
       { value: '00', label: 'middlemen' },
     ],
@@ -57,7 +57,7 @@ export const messages = {
   apps: {
     index: '01 / The catalogue',
     title: 'Made to go deeper.',
-    lead: 'Four tools, each solving a different problem: a Debian system on Android, algebra and calculus worked through on screen, a GPU-drawn Linux terminal, and a gentler way into Plasma. Open any card for the backstory, source link and latest download.',
+    lead: 'Three tools, each solving a different problem: a Debian system on Android, algebra and calculus worked through on screen, and a GPU-drawn Linux terminal. Open any card for the backstory, source link and latest download.',
     download: 'Download',
     viewSource: 'View source',
     releaseNotes: 'Release notes',
@@ -65,10 +65,6 @@ export const messages = {
     sourceOnlyMeta: 'Source only · no packaged binaries yet',
     githubAria: 'View {name} on GitHub',
     opensDialog: 'Choose a download for {name}',
-    pixieAria:
-      'Preview of the Pixie greeter: a two-tone stacked clock over a forest wallpaper',
-    pixieUser: 'amir',
-    pixieSession: 'Plasma (Wayland)',
   },
   releases: {
     index: '02 / Release radar',

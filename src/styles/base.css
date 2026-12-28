@@ -440,8 +440,7 @@ main:focus {
   .hero-pill,
   .pulse-dot::after,
   .feed-status__dot::after,
-  .term__cursor,
-  .pixie-preview__ui {
+  .term__cursor {
     animation: none !important;
   }
 
