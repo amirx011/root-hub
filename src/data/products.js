@@ -1,8 +1,8 @@
 export const OWNER = 'amirx011';
 export const SITE_ORIGIN = 'https://amirx011.github.io';
-export const SITE_URL = `${SITE_ORIGIN}/Root-Store/`;
+export const SITE_URL = `${SITE_ORIGIN}/root-hub/`;
 export const GITHUB_PROFILE = `https://github.com/${OWNER}`;
-export const SITE_REPO = `https://github.com/${OWNER}/Root-Store`;
+export const SITE_REPO = `https://github.com/${OWNER}/root-hub`;
 
 /**
  * The catalogue is intentionally ordered by hand: the two featured apps share

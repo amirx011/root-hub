@@ -4,10 +4,10 @@
   "version": "1.0.0",
   "type": "module",
   "description": "root hub — independent apps by @amirx011, with direct downloads and live release notes.",
-  "homepage": "https://amirx011.github.io/Root-Store/",
+  "homepage": "https://amirx011.github.io/root-hub/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/amirx011/Root-Store.git"
+    "url": "https://github.com/amirx011/root-hub.git"
   },
   "scripts": {
     "dev": "vite",

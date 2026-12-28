@@ -2,7 +2,7 @@
 
 **Software with roots.** Handmade apps by [@amirx011](https://github.com/amirx011) — direct downloads, honest release notes and source you can read.
 
-- **Live site:** https://amirx011.github.io/Root-Store/
+- **Live site:** https://amirx011.github.io/root-hub/
 - **Apps:** [Darky for Android](https://github.com/amirx011/Darky-Android) · [infinit](https://github.com/amirx011/infinit) · [Darky for Linux](https://github.com/amirx011/Darky)
 
 ## What's inside
@@ -45,7 +45,7 @@ Requires Node 22+.
 Link to the downloads section from any README:
 
 ```markdown
-[![Download on roothub](https://amirx011.github.io/Root-Store/badge.svg)](https://amirx011.github.io/Root-Store/#apps)
+[![Download on roothub](https://amirx011.github.io/root-hub/badge.svg)](https://amirx011.github.io/root-hub/#apps)
 ```
 
 ## Stack
