@@ -15,6 +15,7 @@ function ProductCard({ product, index, feed, onDownload }) {
   return (
     <Reveal
       as="article"
+      id={`app-${product.id}`}
       className={`app-card app-card--${product.span} tone-${product.tone}`}
       delay={(index % 2) * 90}
       style={{ '--accent': product.accent }}

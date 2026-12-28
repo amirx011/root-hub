@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useI18n } from '../i18n/index.jsx';
-import { GITHUB_PROFILE, PRODUCT_BY_ID } from '../data/products.js';
+import { GITHUB_PROFILE, PRODUCTS, PRODUCT_BY_ID } from '../data/products.js';
 import {
   dateParts,
   describeRelease,
@@ -100,14 +100,16 @@ export function ReleasesSection({ data, onDownload }) {
   const { feed, releases, status, lastChecked, isChecking, refresh } = data;
   const { t } = useI18n();
 
-  // Announcements only ever show one release per app: its current release.
+  // Announcements only ever show one release per app, in catalogue order so
+  // infinit stays at the top.
   const latestReleases = useMemo(() => {
-    const seen = new Set();
-    return releases.filter((release) => {
-      if (seen.has(release.productId)) return false;
-      seen.add(release.productId);
-      return true;
+    const latestByProduct = new Map();
+    releases.forEach((release) => {
+      if (!latestByProduct.has(release.productId)) {
+        latestByProduct.set(release.productId, release);
+      }
     });
+    return PRODUCTS.map((product) => latestByProduct.get(product.id)).filter(Boolean);
   }, [releases]);
 
   const statusText =

@@ -179,31 +179,6 @@ function assetSummary(productId, assets = [], seed = '') {
   ]);
 }
 
-function studySummary(studyVersion, productId, assets, seed) {
-  const groups = new Set(
-    assets.map((asset) => describeAsset(productId, asset)?.group).filter(Boolean),
-  );
-  const platforms = joinList(
-    [
-      ['linux', 'Linux'],
-      ['windows', 'Windows'],
-      ['android', 'Android'],
-    ]
-      .filter(([group]) => groups.has(group))
-      .map(([, name]) => name),
-  );
-
-  if (!platforms) return `Built around Study Library ${studyVersion}.`;
-
-  return pickVariant(seed, [
-    `Pairs Study Library ${studyVersion} with packages for ${platforms}.`,
-    `Ships with Study Library ${studyVersion}, ready for ${platforms}.`,
-    `Study Library ${studyVersion} arrives for ${platforms}, installers included.`,
-    `Carries Study Library ${studyVersion} across ${platforms}.`,
-    `Built on Study Library ${studyVersion} with downloads for ${platforms}.`,
-  ]);
-}
-
 function androidSummary(assets, seed) {
   const names = assets.map((asset) => asset.name);
   const arm64 = names.some((name) => /arm64-v8a\.apk$/i.test(name));
@@ -239,13 +214,12 @@ export function describeRelease(release, productId) {
   const body = release.body || '';
   const assets = release.assets || [];
   const seed = `${productId}:${release.tag}`;
-  const study = body.match(/Study library:\*\*\s*`([^`]+)`/i);
+  const { intro, highlights } = parseReleaseBody(body);
 
-  if (study && productId === 'infinit') {
-    return { summary: studySummary(study[1], productId, assets, seed), highlights: [] };
+  if (productId === 'infinit' && /study\s+library/i.test(body)) {
+    return { summary: assetSummary(productId, assets, seed), highlights };
   }
 
-  const { intro, highlights } = parseReleaseBody(body);
   if (intro.length >= 48) {
     return { summary: truncate(intro, 220), highlights };
   }
