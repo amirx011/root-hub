@@ -1,169 +1,7 @@
 {
-  "syncedAt": "2026-12-28T14:05:02.982Z",
+  "syncedAt": "2026-12-28T14:14:00.027Z",
   "source": "github-releases-api",
   "products": {
-    "darky-android": {
-      "etag": "\"44b71fda69180c118de2cab7e1dcd8f3fd32a40fc5748ace0007e678f80953c5\"",
-      "latestTag": "v1.0.0",
-      "releases": [
-        {
-          "id": "499882350",
-          "tag": "v1.0.0",
-          "name": "Darky Android 1.0.0",
-          "publishedAt": "2026-12-27T18:41:59Z",
-          "url": "https://github.com/amirx011/Darky-Android/releases/tag/v1.0.0",
-          "isPrerelease": false,
-          "body": "**Full Changelog**: https://github.com/amirx011/Darky-Android/compare/v0.5.0...v1.0.0",
-          "assets": [
-            {
-              "name": "darky-android-1.0.0-arm64-v8a.apk",
-              "size": 87119472,
-              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v1.0.0/darky-android-1.0.0-arm64-v8a.apk"
-            },
-            {
-              "name": "darky-android-1.0.0-x86_64.apk",
-              "size": 89810529,
-              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v1.0.0/darky-android-1.0.0-x86_64.apk"
-            },
-            {
-              "name": "SHA256SUMS",
-              "size": 197,
-              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v1.0.0/SHA256SUMS"
-            }
-          ]
-        },
-        {
-          "id": "497237435",
-          "tag": "v0.5.0",
-          "name": "Darky Android 0.5.0",
-          "publishedAt": "2026-12-25T11:06:48Z",
-          "url": "https://github.com/amirx011/Darky-Android/releases/tag/v0.5.0",
-          "isPrerelease": false,
-          "body": "**Full Changelog**: https://github.com/amirx011/Darky-Android/compare/v0.4.3...v0.5.0",
-          "assets": [
-            {
-              "name": "darky-android-0.5.0-arm64-v8a.apk",
-              "size": 86955632,
-              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.5.0/darky-android-0.5.0-arm64-v8a.apk"
-            },
-            {
-              "name": "darky-android-0.5.0-x86_64.apk",
-              "size": 89630305,
-              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.5.0/darky-android-0.5.0-x86_64.apk"
-            },
-            {
-              "name": "SHA256SUMS",
-              "size": 197,
-              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.5.0/SHA256SUMS"
-            }
-          ]
-        },
-        {
-          "id": "496515928",
-          "tag": "v0.4.3",
-          "name": "Darky Android 0.4.3",
-          "publishedAt": "2026-12-24T19:13:44Z",
-          "url": "https://github.com/amirx011/Darky-Android/releases/tag/v0.4.3",
-          "isPrerelease": false,
-          "body": "**Full Changelog**: https://github.com/amirx011/Darky-Android/compare/v0.4.2...v0.4.3",
-          "assets": [
-            {
-              "name": "darky-android-0.4.3-arm64-v8a.apk",
-              "size": 113812886,
-              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.3/darky-android-0.4.3-arm64-v8a.apk"
-            },
-            {
-              "name": "darky-android-0.4.3-x86_64.apk",
-              "size": 117372295,
-              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.3/darky-android-0.4.3-x86_64.apk"
-            },
-            {
-              "name": "SHA256SUMS",
-              "size": 197,
-              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.3/SHA256SUMS"
-            }
-          ]
-        },
-        {
-          "id": "496029544",
-          "tag": "v0.4.2",
-          "name": "Darky Android 0.4.2",
-          "publishedAt": "2026-12-24T11:35:36Z",
-          "url": "https://github.com/amirx011/Darky-Android/releases/tag/v0.4.2",
-          "isPrerelease": false,
-          "body": "**Full Changelog**: https://github.com/amirx011/Darky-Android/compare/v0.4.1...v0.4.2",
-          "assets": [
-            {
-              "name": "darky-android-0.4.2-arm64-v8a.apk",
-              "size": 113579179,
-              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.2/darky-android-0.4.2-arm64-v8a.apk"
-            },
-            {
-              "name": "darky-android-0.4.2-x86_64.apk",
-              "size": 117245093,
-              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.2/darky-android-0.4.2-x86_64.apk"
-            },
-            {
-              "name": "SHA256SUMS",
-              "size": 197,
-              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.2/SHA256SUMS"
-            }
-          ]
-        },
-        {
-          "id": "495358142",
-          "tag": "v0.4.1",
-          "name": "Darky Android 0.4.1",
-          "publishedAt": "2026-12-23T23:11:18Z",
-          "url": "https://github.com/amirx011/Darky-Android/releases/tag/v0.4.1",
-          "isPrerelease": false,
-          "body": "Manual release from `73c7361`. APKs are debug-signed because no release keystore secret was available for this run.",
-          "assets": [
-            {
-              "name": "darky-android-0.4.1-arm64-v8a.apk",
-              "size": 82674859,
-              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.1/darky-android-0.4.1-arm64-v8a.apk"
-            },
-            {
-              "name": "darky-android-0.4.1-x86_64.apk",
-              "size": 85492901,
-              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.1/darky-android-0.4.1-x86_64.apk"
-            },
-            {
-              "name": "SHA256SUMS",
-              "size": 197,
-              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.1/SHA256SUMS"
-            }
-          ]
-        },
-        {
-          "id": "495234685",
-          "tag": "v0.4.0",
-          "name": "Darky Android 0.4.0",
-          "publishedAt": "2026-12-23T21:08:29Z",
-          "url": "https://github.com/amirx011/Darky-Android/releases/tag/v0.4.0",
-          "isPrerelease": false,
-          "body": "Manual release from `b1c08a7`. APKs are debug-signed because no release keystore secret was available for this run.",
-          "assets": [
-            {
-              "name": "darky-android-0.4.0-arm64-v8a.apk",
-              "size": 82891947,
-              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.0/darky-android-0.4.0-arm64-v8a.apk"
-            },
-            {
-              "name": "darky-android-0.4.0-x86_64.apk",
-              "size": 85525669,
-              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.0/darky-android-0.4.0-x86_64.apk"
-            },
-            {
-              "name": "SHA256SUMS",
-              "size": 197,
-              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.0/SHA256SUMS"
-            }
-          ]
-        }
-      ]
-    },
     "infinit": {
       "etag": "\"b10e66de48ec9e788655be15a84b576c9721a05125f5288848171bf4da355391\"",
       "latestTag": "v1.2",
@@ -566,6 +404,168 @@
               "name": "SHA256SUMS",
               "size": 917,
               "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.4/SHA256SUMS"
+            }
+          ]
+        }
+      ]
+    },
+    "darky-android": {
+      "etag": "\"44b71fda69180c118de2cab7e1dcd8f3fd32a40fc5748ace0007e678f80953c5\"",
+      "latestTag": "v1.0.0",
+      "releases": [
+        {
+          "id": "499882350",
+          "tag": "v1.0.0",
+          "name": "Darky Android 1.0.0",
+          "publishedAt": "2026-12-27T18:41:59Z",
+          "url": "https://github.com/amirx011/Darky-Android/releases/tag/v1.0.0",
+          "isPrerelease": false,
+          "body": "**Full Changelog**: https://github.com/amirx011/Darky-Android/compare/v0.5.0...v1.0.0",
+          "assets": [
+            {
+              "name": "darky-android-1.0.0-arm64-v8a.apk",
+              "size": 87119472,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v1.0.0/darky-android-1.0.0-arm64-v8a.apk"
+            },
+            {
+              "name": "darky-android-1.0.0-x86_64.apk",
+              "size": 89810529,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v1.0.0/darky-android-1.0.0-x86_64.apk"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 197,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v1.0.0/SHA256SUMS"
+            }
+          ]
+        },
+        {
+          "id": "497237435",
+          "tag": "v0.5.0",
+          "name": "Darky Android 0.5.0",
+          "publishedAt": "2026-12-25T11:06:48Z",
+          "url": "https://github.com/amirx011/Darky-Android/releases/tag/v0.5.0",
+          "isPrerelease": false,
+          "body": "**Full Changelog**: https://github.com/amirx011/Darky-Android/compare/v0.4.3...v0.5.0",
+          "assets": [
+            {
+              "name": "darky-android-0.5.0-arm64-v8a.apk",
+              "size": 86955632,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.5.0/darky-android-0.5.0-arm64-v8a.apk"
+            },
+            {
+              "name": "darky-android-0.5.0-x86_64.apk",
+              "size": 89630305,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.5.0/darky-android-0.5.0-x86_64.apk"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 197,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.5.0/SHA256SUMS"
+            }
+          ]
+        },
+        {
+          "id": "496515928",
+          "tag": "v0.4.3",
+          "name": "Darky Android 0.4.3",
+          "publishedAt": "2026-12-24T19:13:44Z",
+          "url": "https://github.com/amirx011/Darky-Android/releases/tag/v0.4.3",
+          "isPrerelease": false,
+          "body": "**Full Changelog**: https://github.com/amirx011/Darky-Android/compare/v0.4.2...v0.4.3",
+          "assets": [
+            {
+              "name": "darky-android-0.4.3-arm64-v8a.apk",
+              "size": 113812886,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.3/darky-android-0.4.3-arm64-v8a.apk"
+            },
+            {
+              "name": "darky-android-0.4.3-x86_64.apk",
+              "size": 117372295,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.3/darky-android-0.4.3-x86_64.apk"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 197,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.3/SHA256SUMS"
+            }
+          ]
+        },
+        {
+          "id": "496029544",
+          "tag": "v0.4.2",
+          "name": "Darky Android 0.4.2",
+          "publishedAt": "2026-12-24T11:35:36Z",
+          "url": "https://github.com/amirx011/Darky-Android/releases/tag/v0.4.2",
+          "isPrerelease": false,
+          "body": "**Full Changelog**: https://github.com/amirx011/Darky-Android/compare/v0.4.1...v0.4.2",
+          "assets": [
+            {
+              "name": "darky-android-0.4.2-arm64-v8a.apk",
+              "size": 113579179,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.2/darky-android-0.4.2-arm64-v8a.apk"
+            },
+            {
+              "name": "darky-android-0.4.2-x86_64.apk",
+              "size": 117245093,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.2/darky-android-0.4.2-x86_64.apk"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 197,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.2/SHA256SUMS"
+            }
+          ]
+        },
+        {
+          "id": "495358142",
+          "tag": "v0.4.1",
+          "name": "Darky Android 0.4.1",
+          "publishedAt": "2026-12-23T23:11:18Z",
+          "url": "https://github.com/amirx011/Darky-Android/releases/tag/v0.4.1",
+          "isPrerelease": false,
+          "body": "Manual release from `73c7361`. APKs are debug-signed because no release keystore secret was available for this run.",
+          "assets": [
+            {
+              "name": "darky-android-0.4.1-arm64-v8a.apk",
+              "size": 82674859,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.1/darky-android-0.4.1-arm64-v8a.apk"
+            },
+            {
+              "name": "darky-android-0.4.1-x86_64.apk",
+              "size": 85492901,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.1/darky-android-0.4.1-x86_64.apk"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 197,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.1/SHA256SUMS"
+            }
+          ]
+        },
+        {
+          "id": "495234685",
+          "tag": "v0.4.0",
+          "name": "Darky Android 0.4.0",
+          "publishedAt": "2026-12-23T21:08:29Z",
+          "url": "https://github.com/amirx011/Darky-Android/releases/tag/v0.4.0",
+          "isPrerelease": false,
+          "body": "Manual release from `b1c08a7`. APKs are debug-signed because no release keystore secret was available for this run.",
+          "assets": [
+            {
+              "name": "darky-android-0.4.0-arm64-v8a.apk",
+              "size": 82891947,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.0/darky-android-0.4.0-arm64-v8a.apk"
+            },
+            {
+              "name": "darky-android-0.4.0-x86_64.apk",
+              "size": 85525669,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.0/darky-android-0.4.0-x86_64.apk"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 197,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.0/SHA256SUMS"
             }
           ]
         }
