@@ -8,7 +8,7 @@ import {
   prettyVersion,
 } from '../lib/releases.js';
 import { trackSpotlight } from '../lib/spotlight.js';
-import { ArrowUpRight, Check, Download, Refresh } from './Icons.jsx';
+import { ArrowUpRight, Download, Refresh } from './Icons.jsx';
 import { AppIcon } from './ProductArt.jsx';
 import { Reveal } from './Reveal.jsx';
 
@@ -16,7 +16,7 @@ function ReleaseCard({ release, index, onDownload }) {
   const { t } = useI18n();
   const product = PRODUCT_BY_ID[release.productId];
   const parts = dateParts(release.publishedAt);
-  const { summary, highlights } = describeRelease(release, release.productId);
+  const { summary } = describeRelease(release, release.productId);
   const version = prettyVersion(release.tag);
 
   return (
@@ -54,17 +54,6 @@ function ReleaseCard({ release, index, onDownload }) {
 
         <h3 className="release-card__title">{release.name}</h3>
         <p className="release-card__summary">{summary}</p>
-
-        {highlights.length > 0 && (
-          <ul className="release-card__highlights">
-            {highlights.map((highlight) => (
-              <li key={highlight}>
-                <Check size={15} />
-                <span>{highlight}</span>
-              </li>
-            ))}
-          </ul>
-        )}
 
         <div className="release-card__footer">
           <button
