@@ -45,7 +45,7 @@ Requires Node 22+.
 Link to the downloads section from any README:
 
 ```markdown
-[![Download on root hub](https://amirx011.github.io/Root-Store/badge.svg)](https://amirx011.github.io/Root-Store/#apps)
+[![Download on roothub](https://amirx011.github.io/Root-Store/badge.svg)](https://amirx011.github.io/Root-Store/#apps)
 ```
 
 ## Stack
