@@ -1,12 +1,12 @@
 export const messages = {
   meta: {
-    title: 'Root Store — Software with roots',
+    title: 'root hub — Software with roots',
     description:
       'Three handcrafted apps from @amirx011: Darky for Android, infinit and Darky for Linux. Grab every build from the live release feed.',
   },
   a11y: {
     skip: 'Skip to content',
-    openGithub: 'Root Store on GitHub',
+    openGithub: 'root hub on GitHub',
     opensInNewTab: 'Opens on GitHub',
   },
   nav: {
@@ -39,7 +39,7 @@ export const messages = {
       { value: '00', label: 'middlemen' },
     ],
     visualLabel:
-      'Root Store emblem: a graph-like neural network of glowing nodes linked by edges that taper into a rooted base',
+      'root hub emblem: a graph-like neural network of glowing nodes linked by edges that taper into a rooted base',
     pillLabel: 'One-person shop',
     figLabel: 'Neural graph',
     traits: 'No cloud · Open by default · No sign-up',
@@ -115,14 +115,14 @@ export const messages = {
     units: { mb: 'MB', kb: 'KB' },
   },
   about: {
-    index: '03 / Behind the store',
+    index: '03 / Behind root hub',
     title: 'Independent by design.',
     lead: 'No investors, no growth hacks, no dark patterns. Just a handful of tools, published only when they are ready.',
-    terminalTitle: 'root@store: ~',
-    promptUser: 'root@store',
-    cmdList: 'root-store list',
+    terminalTitle: 'root@hub: ~',
+    promptUser: 'root@hub',
+    cmdList: 'root-hub list',
     listSource: 'source',
-    cmdStore: 'cat store.txt',
+    cmdStore: 'cat hub.txt',
     storeLines: [
       'Tools that mind their own business.',
       'Free to run, read and keep.',
@@ -149,7 +149,7 @@ export const messages = {
     elsewhere: 'Elsewhere',
     githubProfile: 'GitHub profile',
     siteSource: 'Site source',
-    rights: '© {year} Root Store.',
+    rights: '© {year} root hub.',
     built: 'Built with React & Vite.',
     hosted: 'Hosted on GitHub Pages.',
     top: 'Back to top',

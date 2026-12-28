@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="208" height="44" viewBox="0 0 208 44" role="img" aria-labelledby="title desc">
-  <title id="title">Download on Root Store</title>
-  <desc id="desc">Open the Root Store app downloads page</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="164" height="44" viewBox="0 0 164 44" role="img" aria-labelledby="title desc">
+  <title id="title">Download on root hub</title>
+  <desc id="desc">Open the root hub app downloads page</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="208" y2="44" gradientUnits="userSpaceOnUse">
+    <linearGradient id="bg" x1="0" y1="0" x2="164" y2="44" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#121813"/>
       <stop offset="1" stop-color="#090c0a"/>
     </linearGradient>
   </defs>
 
-  <rect x="0.75" y="0.75" width="206.5" height="42.5" rx="21.25" fill="url(#bg)" stroke="#2b3826" stroke-width="1.5"/>
-  <rect x="1.5" y="1.5" width="205" height="41" rx="20.5" fill="none" stroke="#f2f5eb" stroke-opacity="0.06"/>
+  <rect x="0.75" y="0.75" width="162.5" height="42.5" rx="21.25" fill="url(#bg)" stroke="#2b3826" stroke-width="1.5"/>
+  <rect x="1.5" y="1.5" width="161" height="41" rx="20.5" fill="none" stroke="#f2f5eb" stroke-opacity="0.06"/>
 
   <rect x="7" y="7" width="30" height="30" rx="9.5" fill="#c8f24e"/>
   <g transform="translate(7 7) scale(0.46875)" opacity="0.92">
@@ -31,10 +31,10 @@
   </g>
 
   <text x="45" y="18" fill="#929c90" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="8.5" font-weight="600" letter-spacing="1.1">DOWNLOAD ON</text>
-  <text x="45" y="33" font-family="'Space Grotesk', 'Segoe UI', ui-sans-serif, system-ui, sans-serif" font-size="15.5" font-weight="700" letter-spacing="-0.35"><tspan fill="#f2f5eb">Root</tspan><tspan fill="#c8f24e">Store</tspan></text>
+  <text x="45" y="33" font-family="'Space Grotesk', 'Segoe UI', ui-sans-serif, system-ui, sans-serif" font-size="15.5" font-weight="700" letter-spacing="-0.35"><tspan fill="#f2f5eb">root</tspan><tspan fill="#c8f24e" dx="4">hub</tspan></text>
 
-  <circle cx="184" cy="22" r="12.5" fill="#c8f24e" fill-opacity="0.1" stroke="#c8f24e" stroke-opacity="0.32"/>
+  <circle cx="142" cy="22" r="12.5" fill="#c8f24e" fill-opacity="0.1" stroke="#c8f24e" stroke-opacity="0.32"/>
   <g fill="none" stroke="#c8f24e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M184 14.5v10.5m-3.8-3.6L184 25l3.8-3.6M178.5 30h11"/>
+    <path d="M142 14.5v10.5m-3.8-3.6L142 25l3.8-3.6M136.5 30h11"/>
   </g>
 </svg>

@@ -85,10 +85,10 @@ export function Header() {
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}${menuOpen ? ' is-menu-open' : ''}`}>
       <span className="scroll-progress" ref={progressRef} aria-hidden="true" />
       <div className="container site-header__inner">
-        <a className="brand" href="#top" onClick={closeMenu} aria-label="Root Store — home">
+        <a className="brand" href="#top" onClick={closeMenu} aria-label="root hub — home">
           <RootMark className="brand__mark" size={34} />
           <span className="brand__word">
-            Root<span className="brand__word-accent">Store</span>
+            root<span className="brand__word-accent">hub</span>
           </span>
         </a>
 

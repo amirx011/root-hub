@@ -1,4 +1,4 @@
-# Root Store
+# root hub
 
 **Software with roots.** Handmade apps by [@amirx011](https://github.com/amirx011) — direct downloads, honest release notes and source you can read.
 
@@ -18,7 +18,7 @@
 Everything sourced from GitHub stays in sync with GitHub:
 
 - **Releases** — `src/data/releases.json` is generated from the GitHub Releases API, and every release card's version, date, notes, highlights and files are derived from that release's live GitHub data (no hand-written per-release copy).
-- **Media** — app icons, banners and screenshots in `public/images/` are re-encoded from each app repository's default branch (`HEAD`), tracked by source hash in `scripts/media-manifest.json`. Deleting a mirrored file hides that artwork and shows the app logo instead (or the Root Store mark if the icon is gone too); deleting the source image in the app repository removes the mirror on the next sync, while a changed source hash restores it.
+- **Media** — app icons, banners and screenshots in `public/images/` are re-encoded from each app repository's default branch (`HEAD`), tracked by source hash in `scripts/media-manifest.json`. Deleting a mirrored file hides that artwork and shows the app logo instead (or the root hub mark if the icon is gone too); deleting the source image in the app repository removes the mirror on the next sync, while a changed source hash restores it.
 - **Live refresh** — the site renders the bundled data first, then revalidates all repositories directly against `api.github.com` on every load using ETag conditional requests (with the public ETags seeded in CI, so even the first visit's check is conditional), and again when the tab regains focus, when the connection returns, or every two minutes while open. Conditional 304 responses don't consume API rate limit.
 - **CI sync** — [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs the sync on every push, once a day, and on manual dispatch, commits any refreshed feed or media, then builds and deploys in the same run.
 
@@ -45,7 +45,7 @@ Requires Node 22+.
 Link to the downloads section from any README:
 
 ```markdown
-[![Download on Root Store](https://amirx011.github.io/Root-Store/badge.svg)](https://amirx011.github.io/Root-Store/#apps)
+[![Download on root hub](https://amirx011.github.io/Root-Store/badge.svg)](https://amirx011.github.io/Root-Store/#apps)
 ```
 
 ## Stack

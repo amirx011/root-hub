@@ -12,10 +12,10 @@ export function Footer() {
       <div className="container">
         <div className="site-footer__top">
           <div className="site-footer__brand">
-            <a className="brand" href="#top" aria-label="Root Store — home">
+            <a className="brand" href="#top" aria-label="root hub — home">
               <RootMark className="brand__mark" size={34} />
               <span className="brand__word">
-                Root<span className="brand__word-accent">Store</span>
+                root<span className="brand__word-accent">hub</span>
               </span>
             </a>
             <p>{t('footer.tagline')}</p>

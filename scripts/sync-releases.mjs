@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Keeps everything Root Store takes from GitHub in sync:
+ * Keeps everything root hub takes from GitHub in sync:
  *
  *   1. src/data/releases.json — latest releases, notes and assets for every app
  *   2. public/images/*.webp + scripts/media-manifest.json — icons, banners and
@@ -108,7 +108,7 @@ async function fetchReleases(product) {
   const headers = {
     Accept: 'application/vnd.github+json',
     'X-GitHub-Api-Version': '2022-11-28',
-    'User-Agent': 'root-store-release-sync',
+    'User-Agent': 'root-hub-release-sync',
   };
   if (TOKEN) headers.Authorization = `Bearer ${TOKEN}`;
 
@@ -135,7 +135,7 @@ async function fetchReleases(product) {
       headers: {
         Accept: 'application/vnd.github+json',
         'X-GitHub-Api-Version': '2022-11-28',
-        'User-Agent': 'root-store-release-sync',
+        'User-Agent': 'root-hub-release-sync',
       },
     });
     if (publicResponse.ok) {
@@ -187,7 +187,7 @@ async function syncMedia(manifest) {
     const target = path.join(IMAGES_DIR, spec.out);
     try {
       const response = await fetch(`${RAW}/${OWNER}/${spec.repo}/HEAD/${spec.path}`, {
-        headers: { 'User-Agent': 'root-store-media-sync' },
+        headers: { 'User-Agent': 'root-hub-media-sync' },
       });
 
       // A deleted source image should remove the mirror so the site falls back

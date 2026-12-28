@@ -1,4 +1,4 @@
-name: Deploy Root Store
+name: Deploy root hub
 
 on:
   push:

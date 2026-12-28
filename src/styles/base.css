@@ -368,7 +368,7 @@ p {
   border: 0;
 }
 
-/* Missing app icon fallback: a compact Root Store mark on a tinted tile. */
+/* Missing app icon fallback: a compact root hub mark on a tinted tile. */
 .app-icon--fallback {
   display: grid;
   place-items: center;

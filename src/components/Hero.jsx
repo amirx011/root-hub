@@ -2,7 +2,7 @@ import { useI18n } from '../i18n/index.jsx';
 import { ArrowDown, ArrowUpRight, RootMark } from './Icons.jsx';
 
 /**
- * The Root Store mark, drawn large: a graph-like neural network (10 nodes,
+ * The root hub mark, drawn large: a graph-like neural network (10 nodes,
  * 19 edges) whose lower connections taper into a rooted, tree-like base.
  * Coordinates are authored in a 64-unit grid and scaled inside the emblem.
  */
@@ -295,14 +295,14 @@ export function Hero() {
                   <strong>FIG. 01</strong> — {t('hero.figLabel')}
                 </span>
                 <span className="hero-emblem__vtag" aria-hidden="true">
-                  ROOT_STORE / 2026
+                  ROOT HUB / 2026
                 </span>
               </div>
 
               <div className="hero-emblem__foot" aria-hidden="true">
                 <span className="hero-emblem__sys">
                   <span className="pulse-dot" />
-                  root@store
+                  root@hub
                 </span>
                 <span className="hero-emblem__traits">{t('hero.traits')}</span>
               </div>
@@ -312,7 +312,7 @@ export function Hero() {
               <RootMark size={36} />
               <div className="hero-pill__text">
                 <span className="hero-pill__label">{t('hero.pillLabel')}</span>
-                <strong>Root Store</strong>
+                <strong>root hub</strong>
               </div>
             </div>
           </div>

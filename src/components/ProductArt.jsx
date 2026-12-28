@@ -3,7 +3,7 @@ import { assetUrl } from '../lib/asset.js';
 import { RootMark } from './Icons.jsx';
 
 /**
- * Product icons are tiny, so a missing icon falls back to the Root Store mark
+ * Product icons are tiny, so a missing icon falls back to the root hub mark
  * instead of leaving a broken image in the card, dialog or release row.
  */
 export function AppIcon({
@@ -39,8 +39,8 @@ export function AppIcon({
 
 /**
  * Wide product artwork with a branded fallback: if the screenshot/banner is
- * missing, the app's logo takes its place; if that is missing too, the Root
- * Store mark does.
+ * missing, the app's logo takes its place; if that is missing too, the root
+ * hub mark does.
  */
 export function ProductMedia({ product }) {
   const [mediaFailed, setMediaFailed] = useState(!product.media);
