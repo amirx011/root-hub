@@ -17,10 +17,10 @@ const PAGE_SIZE = 6;
 const NEW_WINDOW_DAYS = 21;
 
 function ReleaseCard({ release, index, isLatest, isNew, onDownload }) {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const product = PRODUCT_BY_ID[release.productId];
-  const parts = dateParts(release.publishedAt, lang);
-  const { summary, highlights } = describeRelease(release, release.productId, lang);
+  const parts = dateParts(release.publishedAt);
+  const { summary, highlights } = describeRelease(release, release.productId);
   const version = prettyVersion(release.tag);
 
   return (
@@ -94,7 +94,7 @@ function ReleaseCard({ release, index, isLatest, isNew, onDownload }) {
           </a>
 
           <time className="release-card__time" dateTime={release.publishedAt}>
-            {formatDate(release.publishedAt, lang)}
+            {formatDate(release.publishedAt)}
           </time>
         </div>
       </div>
@@ -103,8 +103,8 @@ function ReleaseCard({ release, index, isLatest, isNew, onDownload }) {
 }
 
 export function ReleasesSection({ data, onDownload }) {
-  const { feed, releases, status, isChecking, refresh } = data;
-  const { t, lang } = useI18n();
+  const { feed, releases, status, lastChecked, isChecking, refresh } = data;
+  const { t } = useI18n();
   const [filter, setFilter] = useState('all');
   const [visible, setVisible] = useState(PAGE_SIZE);
 
@@ -182,7 +182,9 @@ export function ReleasesSection({ data, onDownload }) {
               </button>
 
               <span className="feed-synced">
-                {t('releases.indexSynced', { date: formatDate(feed.syncedAt, lang) })}
+                {t(status === 'live' ? 'releases.indexChecked' : 'releases.indexSynced', {
+                  date: formatDate(lastChecked || feed.syncedAt),
+                })}
               </span>
             </div>
           </div>
@@ -196,7 +198,7 @@ export function ReleasesSection({ data, onDownload }) {
             onClick={() => selectFilter('all')}
           >
             {t('releases.all')}
-            <span className="filter-chip__count">{formatNumber(releases.length, lang)}</span>
+            <span className="filter-chip__count">{formatNumber(releases.length)}</span>
           </button>
 
           {filterProducts.map((product) => (
@@ -208,7 +210,7 @@ export function ReleasesSection({ data, onDownload }) {
               onClick={() => selectFilter(product.id)}
             >
               {product.filterLabel}
-              <span className="filter-chip__count">{formatNumber(counts[product.id], lang)}</span>
+              <span className="filter-chip__count">{formatNumber(counts[product.id])}</span>
             </button>
           ))}
         </Reveal>
@@ -237,7 +239,7 @@ export function ReleasesSection({ data, onDownload }) {
               className="btn btn--ghost"
               onClick={() => setVisible((count) => count + PAGE_SIZE)}
             >
-              {t('releases.showMore', { count: formatNumber(Math.min(remaining, PAGE_SIZE), lang) })}
+              {t('releases.showMore', { count: formatNumber(Math.min(remaining, PAGE_SIZE)) })}
               <ArrowDown size={17} />
             </button>
           </div>

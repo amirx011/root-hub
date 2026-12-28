@@ -225,20 +225,11 @@
   letter-spacing: -0.02em;
 }
 
-html[lang='fa'] .principle h3 {
-  line-height: 1.6;
-  letter-spacing: 0;
-}
-
 .principle p {
   margin-block-start: 6px;
   color: var(--muted);
   font-size: 0.935rem;
   line-height: 1.75;
-}
-
-html[lang='fa'] .principle p {
-  line-height: 1.95;
 }
 
 .about__more {

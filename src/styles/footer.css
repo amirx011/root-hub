@@ -43,13 +43,6 @@
   text-transform: uppercase;
 }
 
-html[lang='fa'] .site-footer__heading {
-  font-family: var(--font-fa);
-  font-size: 11.5px;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
 .site-footer__cols ul {
   display: flex;
   flex-direction: column;
@@ -94,12 +87,6 @@ html[lang='fa'] .site-footer__heading {
   letter-spacing: 0.02em;
 }
 
-html[lang='fa'] .site-footer__built {
-  font-family: var(--font-fa);
-  font-size: 11.5px;
-  letter-spacing: 0;
-}
-
 .site-footer__top-link {
   display: inline-flex;
   align-items: center;
@@ -113,13 +100,6 @@ html[lang='fa'] .site-footer__built {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   transition: color 0.2s ease;
-}
-
-html[lang='fa'] .site-footer__top-link {
-  font-family: var(--font-fa);
-  font-size: 11.5px;
-  letter-spacing: 0;
-  text-transform: none;
 }
 
 .site-footer__top-link:hover {

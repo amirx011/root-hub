@@ -6,8 +6,8 @@ import { ArrowRight, ArrowUpRight, Download, Github } from './Icons.jsx';
 import { Reveal } from './Reveal.jsx';
 
 function PixiePreview({ label }) {
-  const { lang, t } = useI18n();
-  const clock = lang === 'fa' ? ['۰۷', '۴۱'] : ['07', '41'];
+  const { t } = useI18n();
+  const clock = ['07', '41'];
 
   return (
     <div className="pixie-preview" role="img" aria-label={label}>
@@ -41,7 +41,7 @@ function PixiePreview({ label }) {
   );
 }
 
-function ProductMedia({ product, pick }) {
+function ProductMedia({ product }) {
   const { t } = useI18n();
 
   if (product.media === 'pixie') {
@@ -52,7 +52,7 @@ function ProductMedia({ product, pick }) {
     <img
       className="app-card__image"
       src={assetUrl(product.media)}
-      alt={pick(product.mediaAlt)}
+      alt={product.mediaAlt}
       loading="lazy"
       decoding="async"
     />
@@ -60,7 +60,7 @@ function ProductMedia({ product, pick }) {
 }
 
 function ProductCard({ product, index, feed, onDownload }) {
-  const { t, lang, pick } = useI18n();
+  const { t } = useI18n();
   const latest = latestForProduct(feed, product.id);
   const githubUrl = repoUrl(product.repo);
   const showPixieClass = product.media === 'pixie' ? ' app-card__media--pixie' : '';
@@ -73,7 +73,7 @@ function ProductCard({ product, index, feed, onDownload }) {
       style={{ '--accent': product.accent }}
     >
       <div className={`app-card__media${showPixieClass}`}>
-        <ProductMedia product={product} pick={pick} />
+        <ProductMedia product={product} />
         <div className="app-card__media-fade" aria-hidden="true" />
       </div>
 
@@ -89,18 +89,18 @@ function ProductCard({ product, index, feed, onDownload }) {
             decoding="async"
           />
           <div className="app-card__heading">
-            <p className="app-card__category">{pick(product.category)}</p>
+            <p className="app-card__category">{product.category}</p>
             <h3 className="app-card__name">{product.name}</h3>
           </div>
           {latest && <span className="app-card__version">{prettyVersion(latest.tag)}</span>}
         </div>
 
-        <p className="app-card__tagline">{pick(product.tagline)}</p>
-        <p className="app-card__desc">{pick(product.description)}</p>
+        <p className="app-card__tagline">{product.tagline}</p>
+        <p className="app-card__desc">{product.description}</p>
 
         <ul className="app-card__features">
-          {product.features.map((feature, featureIndex) => (
-            <li key={featureIndex}>{pick(feature)}</li>
+          {product.features.map((feature) => (
+            <li key={feature}>{feature}</li>
           ))}
         </ul>
 
@@ -117,7 +117,7 @@ function ProductCard({ product, index, feed, onDownload }) {
               {latest
                 ? t('apps.latestRelease', {
                     version: prettyVersion(latest.tag),
-                    date: formatDate(latest.publishedAt, lang),
+                    date: formatDate(latest.publishedAt),
                   })
                 : t('apps.sourceOnlyMeta')}
             </p>

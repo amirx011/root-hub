@@ -17,7 +17,7 @@ function Prompt() {
 }
 
 export function AboutSection() {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const principles = t('about.principles');
   const aboutLines = t('about.aboutLines');
 
@@ -35,7 +35,7 @@ export function AboutSection() {
         </Reveal>
 
         <div className="about__grid">
-          <Reveal className="about__terminal" dir="ltr">
+          <Reveal className="about__terminal">
             <div className="terminal__bar">
               <span className="terminal__dots" aria-hidden="true">
                 <i />
@@ -61,7 +61,7 @@ export function AboutSection() {
                   width="30"
                   height="30"
                 />
-                <bdi>{t('about.whoOut')}</bdi>
+                {t('about.whoOut')}
               </p>
 
               <p className="term__line">
@@ -69,7 +69,7 @@ export function AboutSection() {
                 <span className="term__cmd">{t('about.cmdAbout')}</span>
               </p>
               {aboutLines.map((line) => (
-                <p className="term__out" dir="auto" key={line}>
+                <p className="term__out" key={line}>
                   {line}
                 </p>
               ))}
@@ -78,7 +78,7 @@ export function AboutSection() {
                 <Prompt />
                 <span className="term__cmd">{t('about.cmdLs')}</span>
               </p>
-              <p className="term__out term__out--accent" dir="ltr">
+              <p className="term__out term__out--accent">
                 {t('about.lsOut')}
               </p>
 
@@ -98,7 +98,7 @@ export function AboutSection() {
                 delay={index * 80}
               >
                 <span className="principle__num" aria-hidden="true">
-                  {formatNumber(index + 1, lang, { minimumIntegerDigits: 2 })}
+                  {formatNumber(index + 1, { minimumIntegerDigits: 2 })}
                 </span>
                 <div className="principle__copy">
                   <h3>{principle.title}</h3>

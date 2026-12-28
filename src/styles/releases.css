@@ -41,11 +41,6 @@
   white-space: nowrap;
 }
 
-html[lang='fa'] .feed-status {
-  font-family: var(--font-fa);
-  font-size: 11.5px;
-}
-
 .feed-status__dot {
   flex: none;
   width: 7px;
@@ -93,11 +88,6 @@ html[lang='fa'] .feed-status {
   font-family: var(--font-mono);
   font-size: 10.5px;
   line-height: 1.5;
-}
-
-html[lang='fa'] .feed-synced {
-  font-family: var(--font-fa);
-  font-size: 11.5px;
 }
 
 /* Filters ------------------------------------------------------------ */
@@ -199,13 +189,6 @@ html[lang='fa'] .feed-synced {
     var(--surface);
 }
 
-html[dir='rtl'] .release-card--lead {
-  background:
-    radial-gradient(ellipse 46% 120% at 0% 0%, rgba(200, 242, 78, 0.075), transparent 68%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 45%),
-    var(--surface);
-}
-
 .release-card__date {
   display: flex;
   flex-direction: column;
@@ -232,13 +215,6 @@ html[dir='rtl'] .release-card--lead {
   line-height: 1.5;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-
-html[lang='fa'] .release-card__month {
-  font-family: var(--font-fa);
-  font-size: 11.5px;
-  letter-spacing: 0;
-  text-transform: none;
 }
 
 .release-card__year {
@@ -316,13 +292,6 @@ html[lang='fa'] .release-card__month {
   white-space: nowrap;
 }
 
-html[lang='fa'] .tag {
-  font-family: var(--font-fa);
-  font-size: 10.5px;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
 .tag--latest {
   background: var(--lime);
   color: var(--lime-ink);
@@ -347,21 +316,12 @@ html[lang='fa'] .tag {
   overflow-wrap: anywhere;
 }
 
-html[lang='fa'] .release-card__title {
-  line-height: 1.55;
-  letter-spacing: 0;
-}
-
 .release-card__summary {
   margin-block-start: 8px;
   max-width: 62rem;
   color: var(--muted);
   font-size: 0.935rem;
   line-height: 1.72;
-}
-
-html[lang='fa'] .release-card__summary {
-  line-height: 1.95;
 }
 
 .release-card__highlights {
@@ -404,11 +364,6 @@ html[lang='fa'] .release-card__summary {
   white-space: nowrap;
 }
 
-html[lang='fa'] .release-card__time {
-  font-family: var(--font-fa);
-  font-size: 11.5px;
-}
-
 /* Load more / end ---------------------------------------------------- */
 .release-more {
   display: flex;
@@ -433,12 +388,6 @@ html[lang='fa'] .release-card__time {
   font-size: 11px;
   line-height: 1.5;
   letter-spacing: 0.04em;
-}
-
-html[lang='fa'] .release-end p {
-  font-family: var(--font-fa);
-  font-size: 12px;
-  letter-spacing: 0;
 }
 
 /* ------------------------------------------------------------------ */

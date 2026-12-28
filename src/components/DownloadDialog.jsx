@@ -12,7 +12,7 @@ import {
 import { ArrowUpRight, ChevronDown, Close, Download } from './Icons.jsx';
 
 function DownloadDialogPanel({ product, release, onClose }) {
-  const { t, lang, pick } = useI18n();
+  const { t } = useI18n();
   const dialogRef = useRef(null);
   const previousFocusRef = useRef(null);
   const version = prettyVersion(release.tag);
@@ -79,7 +79,7 @@ function DownloadDialogPanel({ product, release, onClose }) {
               <p className="download-dialog__meta">
                 {t('download.meta', {
                   version,
-                  date: formatDate(release.publishedAt, lang),
+                  date: formatDate(release.publishedAt),
                 })}
               </p>
             </div>
@@ -117,7 +117,7 @@ function DownloadDialogPanel({ product, release, onClose }) {
                       <span className="asset-row__info">
                         <span className="asset-row__title">{title}</span>
                         <span className="asset-row__hint">
-                          {hint && <span>{pick(hint)}</span>}
+                          {hint && <span>{hint}</span>}
                           {hint && ' · '}
                           <span className="asset-row__file" dir="ltr">
                             {asset.name}
@@ -125,7 +125,7 @@ function DownloadDialogPanel({ product, release, onClose }) {
                         </span>
                       </span>
                       <span className="asset-row__size">
-                        {formatFileSize(asset.size, lang, units)}
+                        {formatFileSize(asset.size, units)}
                       </span>
                       <Download size={17} className="asset-row__icon" />
                     </a>
@@ -140,7 +140,7 @@ function DownloadDialogPanel({ product, release, onClose }) {
                   <summary className="asset-group__summary">
                     <span className="asset-group__summary-title">{t(group.labelKey)}</span>
                     <span className="asset-group__summary-meta">
-                      {t('download.files', { count: formatNumber(group.items.length, lang) })}
+                      {t(group.items.length === 1 ? 'download.file' : 'download.files', { count: formatNumber(group.items.length) })}
                       <ChevronDown size={16} className="asset-group__chevron" />
                     </span>
                   </summary>
@@ -153,7 +153,7 @@ function DownloadDialogPanel({ product, release, onClose }) {
               <section className="asset-group" key={group.id} aria-labelledby={`asset-group-${group.id}`}>
                 <div className="asset-group__head">
                   <h3 id={`asset-group-${group.id}`}>{t(group.labelKey)}</h3>
-                  <span>{t('download.files', { count: formatNumber(group.items.length, lang) })}</span>
+                  <span>{t(group.items.length === 1 ? 'download.file' : 'download.files', { count: formatNumber(group.items.length) })}</span>
                 </div>
                 {rows}
               </section>

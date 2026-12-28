@@ -104,23 +104,11 @@ body.has-modal {
   text-transform: uppercase;
 }
 
-html[lang='fa'] .download-dialog__kicker {
-  font-family: var(--font-fa);
-  font-size: 11px;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
 .download-dialog__title {
   font-size: clamp(1.35rem, 3vw, 1.65rem);
   font-weight: 660;
   line-height: 1.15;
   letter-spacing: -0.03em;
-}
-
-html[lang='fa'] .download-dialog__title {
-  line-height: 1.45;
-  letter-spacing: 0;
 }
 
 .download-dialog__meta {
@@ -178,14 +166,6 @@ html[lang='fa'] .download-dialog__title {
   text-transform: uppercase;
 }
 
-html[lang='fa'] .asset-group__head h3,
-html[lang='fa'] .asset-group__summary-title {
-  font-family: var(--font-fa);
-  font-size: 12px;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
 .asset-group__head > span,
 .asset-group__summary-meta {
   color: var(--faint);
@@ -193,12 +173,6 @@ html[lang='fa'] .asset-group__summary-title {
   font-size: 10px;
   line-height: 1.5;
   white-space: nowrap;
-}
-
-html[lang='fa'] .asset-group__head > span,
-html[lang='fa'] .asset-group__summary-meta {
-  font-family: var(--font-fa);
-  font-size: 11px;
 }
 
 .asset-list {
@@ -288,11 +262,6 @@ html[lang='fa'] .asset-group__summary-meta {
   font-size: 0.72rem;
   line-height: 1.4;
   white-space: nowrap;
-}
-
-html[lang='fa'] .asset-row__size {
-  font-family: var(--font-fa);
-  font-size: 0.78rem;
 }
 
 .asset-row__icon {

@@ -1,4 +1,3 @@
-import { CURATED_RELEASES } from '../data/curated.js';
 import { OWNER } from '../data/products.js';
 
 /* ------------------------------------------------------------------ */
@@ -52,21 +51,11 @@ export function normalizeApiRelease(product, raw) {
   };
 }
 
-function stripMarkdown(body = '') {
-  return body
-    .split('\n')
-    .filter((line) => !/full changelog|^compare\b|^#{1,6}\s*$/i.test(line.trim()))
-    .map((line) =>
-      line
-        .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-        .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-        .replace(/^#{1,6}\s+/, '')
-        .replace(/^\s*[-*+]\s+/, '')
-        .replace(/[*_`>]/g, '')
-        .trim(),
-    )
-    .filter(Boolean)
-    .join(' ')
+function stripInline(text = '') {
+  return text
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[*_`>]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -74,64 +63,110 @@ function stripMarkdown(body = '') {
 function truncate(text, max = 210) {
   if (text.length <= max) return text;
   const cut = text.slice(0, max);
-  return `${cut.slice(0, cut.lastIndexOf(' ') > 80 ? cut.lastIndexOf(' ') : max).trim()}…`;
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${cut.slice(0, lastSpace > 60 ? lastSpace : max).trim()}…`;
 }
 
-const FALLBACK_SUMMARY = {
-  'darky-android': {
-    en: 'A fresh Android build with arm64-v8a and x86_64 APKs plus SHA-256 checksums.',
-    fa: 'نسخهٔ تازهٔ اندروید با APKهای arm64-v8a و x86_64 و چک‌سام‌های SHA-256.',
-  },
-  infinit: {
-    en: 'A new cross-platform build for Linux, Windows and Android, ready to download.',
-    fa: 'نسخهٔ جدید چندسکویی برای لینوکس، ویندوز و اندروید، آمادهٔ دانلود.',
-  },
-  darky: {
-    en: 'A maintenance update for the native Linux terminal, with x86_64 and aarch64 packages.',
-    fa: 'به‌روزرسانی نگه‌داری برای ترمینال بومی لینوکس، با بسته‌های x86_64 و aarch64.',
-  },
-};
+function parseReleaseBody(body = '') {
+  const lines = String(body)
+    .replace(/\r\n/g, '\n')
+    .split('\n')
+    .filter((line) => !/^\s*(?:\*\*)?Full Changelog(?:\*\*)?/i.test(line));
 
-/**
- * Returns a localized summary and (optionally) three highlights for a release.
- * Curated copy wins for the releases we know by heart; everything else is
- * derived from the GitHub release body so new tags read well automatically.
- */
-export function describeRelease(release, productId, lang) {
-  const curated = CURATED_RELEASES[productId]?.[release.tag];
-  if (curated) {
-    return {
-      summary: curated.summary[lang],
-      highlights: curated.highlights.map((item) => item[lang]),
-      curated: true,
-    };
+  let section = 'intro';
+  let seenSection = false;
+  const introLines = [];
+  const highlightLines = [];
+
+  for (const line of lines) {
+    const heading = line.match(/^(#{1,6})\s+(.*)$/);
+    if (heading) {
+      if (heading[1].length === 1) continue;
+      seenSection = true;
+      section = /highlight/i.test(heading[2]) ? 'highlights' : 'other';
+      continue;
+    }
+    const trimmed = line.trim();
+    if (/^<!--.*-->$/.test(trimmed)) continue;
+    if (section === 'intro' && !seenSection) introLines.push(line);
+    else if (section === 'highlights') highlightLines.push(line);
   }
 
+  // First non-empty paragraph before the first section heading.
+  let summaryLines = [];
+  for (const line of introLines) {
+    if (line.trim()) {
+      summaryLines.push(line.trim());
+    } else if (summaryLines.length) {
+      break;
+    }
+  }
+  const intro = stripInline(summaryLines.join(' '));
+
+  // Bullet list from "## Highlights" (wrapped lines are merged).
+  const bullets = [];
+  for (const line of highlightLines) {
+    const bullet = line.match(/^\s*[-*+]\s+(.*)$/);
+    if (bullet) {
+      bullets.push(bullet[1]);
+    } else if (line.trim() && bullets.length && /^\s{2,}/.test(line)) {
+      bullets[bullets.length - 1] += ` ${line.trim()}`;
+    }
+  }
+
+  return {
+    intro,
+    highlights: bullets
+      .map((item) => stripInline(item))
+      .filter((item) => item.length >= 4)
+      .slice(0, 3)
+      .map((item) => truncate(item, 120)),
+  };
+}
+
+function assetSummary(productId, assets = []) {
+  const titles = [];
+  for (const asset of assets) {
+    const info = describeAsset(productId, asset);
+    if (info && !titles.includes(info.title)) titles.push(info.title);
+  }
+  if (!titles.length) return 'A new release is available on GitHub.';
+  if (titles.length <= 4) {
+    const list =
+      titles.length === 1
+        ? titles[0]
+        : `${titles.slice(0, -1).join(', ')} and ${titles[titles.length - 1]}`;
+    return `Includes ${list}.`;
+  }
+  const remaining = titles.length - 3;
+  return `Includes ${titles.slice(0, 3).join(', ')} and ${remaining} more file${remaining === 1 ? '' : 's'}.`;
+}
+
+/**
+ * Release copy is derived from the live GitHub data every time — the release
+ * body, name, tag and assets — so edits made on GitHub show up on the site
+ * without a code change. Nothing here is hand-written per tag.
+ */
+export function describeRelease(release, productId) {
   const body = release.body || '';
   const study = body.match(/Study library:\*\*\s*`([^`]+)`/i);
 
   if (study && productId === 'infinit') {
-    const version = study[1];
     return {
-      summary:
-        lang === 'fa'
-          ? `کتابخانهٔ مطالعهٔ میزبانی‌شده به ${version} برای نسخه‌های لینوکس، ویندوز و اندروید به‌روزرسانی می‌کند.`
-          : `Refreshes the hosted Study Library to ${version} across Linux, Windows and Android builds.`,
+      summary: `Refreshes the hosted Study Library to ${study[1]} across Linux, Windows and Android builds.`,
       highlights: [],
-      curated: false,
     };
   }
 
-  const clean = stripMarkdown(body);
-  if (clean.length >= 48) {
-    return { summary: truncate(clean), highlights: [], curated: false };
+  const { intro, highlights } = parseReleaseBody(body);
+  if (intro.length >= 48) {
+    return { summary: truncate(intro, 220), highlights };
   }
 
-  const fallback = FALLBACK_SUMMARY[productId] ?? {
-    en: 'A new release is available on GitHub.',
-    fa: 'نسخهٔ جدید در گیت‌هاب در دسترس است.',
+  return {
+    summary: assetSummary(productId, release.assets),
+    highlights: [],
   };
-  return { summary: fallback[lang], highlights: [], curated: false };
 }
 
 /* ------------------------------------------------------------------ */
@@ -139,31 +174,31 @@ export function describeRelease(release, productId, lang) {
 /* ------------------------------------------------------------------ */
 
 const HINT = {
-  arm64: { en: 'Phones & tablets', fa: 'گوشی‌ها و تبلت‌ها' },
-  x86_64: { en: 'Emulators & Waydroid', fa: 'شبیه‌سازها و Waydroid' },
-  universal: { en: 'All 64-bit devices', fa: 'همهٔ دستگاه‌های ۶۴بیتی' },
-  checksums: { en: 'Verify your download', fa: 'بررسی سلامت دانلود' },
-  setup: { en: 'Setup · 64-bit', fa: 'نصبی · ۶۴بیتی' },
-  portable: { en: 'No install needed', fa: 'بدون نیاز به نصب' },
-  portableLinux: { en: 'Portable · x86_64', fa: 'قابل حمل · x86_64' },
-  deb: { en: 'Debian · Ubuntu · Mint', fa: 'دبیان · اوبونتو · Mint' },
-  rpm: { en: 'Fedora · RHEL · openSUSE', fa: 'فدورا · RHEL · openSUSE' },
-  tarball: { en: 'Portable folder', fa: 'پوشهٔ قابل حمل' },
-  sbom: { en: 'Software bill of materials', fa: 'فهرست اجزای نرم‌افزار' },
-  notices: { en: 'Third-party licenses', fa: 'مجوزهای شخص ثالث' },
+  arm64: 'Phones & tablets',
+  x86_64: 'Emulators & Waydroid',
+  universal: 'All 64-bit devices',
+  checksums: 'Verify your download',
+  setup: 'Setup · 64-bit',
+  portable: 'No install needed',
+  portableLinux: 'Portable · x86_64',
+  deb: 'Debian · Ubuntu · Mint',
+  rpm: 'Fedora · RHEL · openSUSE',
+  tarball: 'Portable folder',
+  sbom: 'Software bill of materials',
+  notices: 'Third-party licenses',
 };
 
 const HINT_DISTRO = {
-  'Debian package': { en: 'Debian · Ubuntu', fa: 'دبیان · اوبونتو' },
-  'Fedora package': { en: 'Fedora · RHEL · openSUSE', fa: 'فدورا · RHEL · openSUSE' },
-  AppImage: { en: 'Portable', fa: 'قابل حمل' },
-  'Portable tarball': { en: 'Portable', fa: 'قابل حمل' },
-  'Arch package': { en: 'Arch Linux', fa: 'آرچ لینوکس' },
-  'Alpine package': { en: 'Alpine Linux', fa: 'آلپاین لینوکس' },
-  'Void package': { en: 'Void Linux', fa: 'وید لینوکس' },
-  'Solus package': { en: 'Solus', fa: 'سولوس' },
-  'Gentoo package': { en: 'Gentoo', fa: 'جنتو' },
-  'Nix package': { en: 'Nix / NixOS', fa: 'نیکس / NixOS' },
+  'Debian package': 'Debian · Ubuntu',
+  'Fedora package': 'Fedora · RHEL · openSUSE',
+  AppImage: 'Portable',
+  'Portable tarball': 'Portable',
+  'Arch package': 'Arch Linux',
+  'Alpine package': 'Alpine Linux',
+  'Void package': 'Void Linux',
+  'Solus package': 'Solus',
+  'Gentoo package': 'Gentoo',
+  'Nix package': 'Nix / NixOS',
 };
 
 function assetForInfinit(name) {
@@ -235,21 +270,19 @@ function assetForDarkyLinux(name) {
       group: 'more',
       badge: 'FILE',
       title: name,
-      hint: arch ? { en: arch, fa: arch } : null,
+      hint: arch || null,
       order: 20,
     };
   }
 
   const [, badge, title, order] = format;
   const recommended = arch === 'x86_64' && order <= 3;
-  const distro = HINT_DISTRO[title] ?? { en: 'Linux', fa: 'لینوکس' };
+  const distro = HINT_DISTRO[title] ?? 'Linux';
   return {
     group: recommended ? 'recommended' : 'more',
     badge,
     title,
-    hint: arch
-      ? { en: `${arch} · ${distro.en}`, fa: `${arch} · ${distro.fa}` }
-      : distro,
+    hint: arch ? `${arch} · ${distro}` : distro,
     order,
   };
 }
@@ -322,21 +355,21 @@ export function buildAssetGroups(productId, assets = []) {
 /* Formatting                                                          */
 /* ------------------------------------------------------------------ */
 
-const localeOf = (lang) => (lang === 'fa' ? 'fa-IR' : 'en-US');
+const LOCALE = 'en-US';
 
-export function formatDate(iso, lang, options = { day: 'numeric', month: 'short', year: 'numeric' }) {
+export function formatDate(iso, options = { day: 'numeric', month: 'short', year: 'numeric' }) {
   if (!iso) return '';
   try {
-    return new Intl.DateTimeFormat(localeOf(lang), options).format(new Date(iso));
+    return new Intl.DateTimeFormat(LOCALE, options).format(new Date(iso));
   } catch {
     return iso;
   }
 }
 
-export function dateParts(iso, lang) {
+export function dateParts(iso) {
   if (!iso) return { day: '', month: '', year: '' };
   try {
-    const parts = new Intl.DateTimeFormat(localeOf(lang), {
+    const parts = new Intl.DateTimeFormat(LOCALE, {
       day: '2-digit',
       month: 'short',
       year: 'numeric',
@@ -347,30 +380,30 @@ export function dateParts(iso, lang) {
     const date = new Date(iso);
     return {
       day: String(date.getDate()).padStart(2, '0'),
-      month: date.toLocaleString('en-US', { month: 'short' }),
+      month: date.toLocaleString(LOCALE, { month: 'short' }),
       year: String(date.getFullYear()),
     };
   }
 }
 
-export function formatNumber(value, lang, options) {
+export function formatNumber(value, options) {
   try {
-    return new Intl.NumberFormat(localeOf(lang), options).format(value);
+    return new Intl.NumberFormat(LOCALE, options).format(value);
   } catch {
     return String(value);
   }
 }
 
-export function formatFileSize(bytes, lang, units = { mb: 'MB', kb: 'KB' }) {
+export function formatFileSize(bytes, units = { mb: 'MB', kb: 'KB' }) {
   if (!Number.isFinite(bytes) || bytes <= 0) return '';
   if (bytes >= 1024 * 1024) {
-    const value = formatNumber(bytes / (1024 * 1024), lang, {
+    const value = formatNumber(bytes / (1024 * 1024), {
       minimumFractionDigits: 1,
       maximumFractionDigits: 1,
     });
     return `${value} ${units.mb}`;
   }
-  const value = formatNumber(Math.max(1, Math.round(bytes / 1024)), lang, { maximumFractionDigits: 0 });
+  const value = formatNumber(Math.max(1, Math.round(bytes / 1024)), { maximumFractionDigits: 0 });
   return `${value} ${units.kb}`;
 }
 

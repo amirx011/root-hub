@@ -11,7 +11,7 @@ const SECTIONS = [
 ];
 
 export function Header() {
-  const { t, lang, setLang } = useI18n();
+  const { t } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('');
@@ -67,7 +67,7 @@ export function Header() {
       <div className="container site-header__inner">
         <a className="brand" href="#top" onClick={closeMenu} aria-label="Root Store — home">
           <RootMark className="brand__mark" size={34} />
-          <span className="brand__word" lang="en" dir="ltr">
+          <span className="brand__word">
             Root<span className="brand__word-accent">Store</span>
           </span>
         </a>
@@ -86,27 +86,6 @@ export function Header() {
         </nav>
 
         <div className="site-header__actions">
-          <div className="lang-switch" role="group" aria-label={t('a11y.switchLang')}>
-            <button
-              type="button"
-              className={lang === 'en' ? 'is-active' : ''}
-              aria-pressed={lang === 'en'}
-              onClick={() => setLang('en')}
-              lang="en"
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              className={lang === 'fa' ? 'is-active' : ''}
-              aria-pressed={lang === 'fa'}
-              onClick={() => setLang('fa')}
-              lang="fa"
-            >
-              فا
-            </button>
-          </div>
-
           <a
             className="icon-button header__github"
             href={GITHUB_PROFILE}
@@ -143,7 +122,7 @@ export function Header() {
                 style={{ '--i': index }}
               >
                 <span className="mobile-nav__index">
-                  {formatNumber(index + 1, lang, { minimumIntegerDigits: 2 })}
+                  {formatNumber(index + 1, { minimumIntegerDigits: 2 })}
                 </span>
                 <span>{t(section.key)}</span>
               </a>

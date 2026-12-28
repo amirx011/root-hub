@@ -1,22 +1,99 @@
 #!/usr/bin/env node
 /**
- * Pulls the latest GitHub Releases for every product in the catalogue and
- * writes src/data/releases.json. Run by the Pages workflow on every deploy and
- * every six hours, so the site always ships a fresh, static release feed.
+ * Keeps everything Root Store takes from GitHub in sync:
+ *
+ *   1. src/data/releases.json — latest releases, notes and assets for every app
+ *   2. public/images/*.webp + scripts/media-manifest.json — icons, banners and
+ *      screenshots re-encoded from the app repositories
+ *
+ * Run by the Pages workflow on every push, every 15 minutes and on manual
+ * dispatch. Media files are only rewritten when their source bytes change.
  *
  * Usage:
  *   node scripts/sync-releases.mjs
  *   GITHUB_TOKEN=$(gh auth token) node scripts/sync-releases.mjs
  */
-import { readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import sharp from 'sharp';
 import { OWNER, PRODUCTS } from '../src/data/products.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_FILE = path.join(ROOT, 'src/data/releases.json');
+const MANIFEST_FILE = path.join(ROOT, 'scripts/media-manifest.json');
+const IMAGES_DIR = path.join(ROOT, 'public/images');
 const TOKEN = process.env.GITHUB_TOKEN || '';
 const API = 'https://api.github.com';
+const RAW = 'https://raw.githubusercontent.com';
+
+/** Icons, banners and backgrounds mirrored from each app repository. */
+const MEDIA = [
+  {
+    out: 'icon-darky-android.webp',
+    repo: 'Darky-Android',
+    path: 'assets/icons/128x128.png',
+    resize: { width: 128, height: 128, fit: 'contain' },
+    quality: 88,
+  },
+  {
+    out: 'darky-android-banner.webp',
+    repo: 'Darky-Android',
+    path: 'assets/banner.png',
+    resize: { width: 1800, withoutEnlargement: true },
+    quality: 82,
+  },
+  {
+    out: 'icon-infinit.webp',
+    repo: 'infinit',
+    path: 'app/assets/branding/infinit-icon-128.png',
+    resize: { width: 128, height: 128, fit: 'contain' },
+    quality: 88,
+  },
+  {
+    out: 'infinit-overview.webp',
+    repo: 'infinit',
+    path: 'docs/images/overview.png',
+    resize: { width: 1600, withoutEnlargement: true },
+    quality: 82,
+  },
+  {
+    out: 'icon-darky.webp',
+    repo: 'Darky',
+    path: 'assets/icons/128x128.png',
+    resize: { width: 128, height: 128, fit: 'contain' },
+    quality: 88,
+  },
+  {
+    out: 'darky-desktop.webp',
+    repo: 'Darky',
+    path: 'docs/screenshots/main.png',
+    resize: { width: 980, withoutEnlargement: true },
+    quality: 82,
+  },
+  {
+    out: 'icon-pixie.webp',
+    repo: 'pixie-plm',
+    path: 'assets/background.jpg',
+    resize: { width: 128, height: 128, fit: 'cover', position: 'centre' },
+    quality: 86,
+  },
+  {
+    out: 'pixie-wallpaper.webp',
+    repo: 'pixie-plm',
+    path: 'assets/background.jpg',
+    resize: { width: 1200, withoutEnlargement: true },
+    quality: 82,
+  },
+  {
+    out: 'avatar.webp',
+    repo: 'pixie-plm',
+    path: 'assets/avatar.jpg',
+    resize: { width: 160, height: 160, fit: 'cover', position: 'centre' },
+    quality: 86,
+  },
+];
 
 function sanitizeRelease(product, raw) {
   const tag = String(raw.tag_name || '').trim();
@@ -59,7 +136,7 @@ async function fetchReleases(product) {
   const response = await fetch(url, { headers });
   if (!response.ok) {
     const detail = await response.text().catch(() => '');
-    throw new Error(`${product.repo}: GitHub API ${response.status} ${detail.slice(0, 160)}`);
+    throw new Error(`GitHub API ${response.status} ${detail.slice(0, 160)}`);
   }
 
   const raw = await response.json();
@@ -76,41 +153,130 @@ async function fetchReleases(product) {
   };
 }
 
-async function readExisting() {
+async function readJson(file, fallback) {
   try {
-    return JSON.parse(await readFile(DATA_FILE, 'utf8'));
+    return JSON.parse(await readFile(file, 'utf8'));
   } catch {
-    return null;
+    return fallback;
   }
 }
 
-async function main() {
-  const existing = await readExisting();
-  const products = {};
+async function exists(file) {
+  try {
+    await readFile(file);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
-  for (const product of PRODUCTS) {
-    if (!product.releaseLimit) continue;
-    products[product.id] = await fetchReleases(product);
-    const count = products[product.id].releases.length;
-    console.log(`  ${product.id.padEnd(14)} ${String(count).padStart(2)} releases · latest ${products[product.id].latestTag ?? '—'}`);
+async function sha256(buffer) {
+  return createHash('sha256').update(buffer).digest('hex');
+}
+
+async function syncMedia(manifest) {
+  await mkdir(IMAGES_DIR, { recursive: true });
+  const previous = manifest.sources ?? {};
+  const next = { ...previous };
+  const failures = [];
+
+  for (const spec of MEDIA) {
+    const target = path.join(IMAGES_DIR, spec.out);
+    try {
+      const response = await fetch(`${RAW}/${OWNER}/${spec.repo}/HEAD/${spec.path}`, {
+        headers: { 'User-Agent': 'root-store-media-sync' },
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const source = Buffer.from(await response.arrayBuffer());
+      const hash = await sha256(source);
+      const record = previous[spec.out];
+
+      if (record?.sha256 === hash && (await exists(target))) {
+        next[spec.out] = { repo: spec.repo, path: spec.path, sha256: hash };
+        console.log(`  media ${spec.out.padEnd(28)} unchanged`);
+        continue;
+      }
+
+      const output = await sharp(source)
+        .resize(spec.resize)
+        .webp({ quality: spec.quality, effort: 4 })
+        .toBuffer();
+      await writeFile(target, output);
+      next[spec.out] = { repo: spec.repo, path: spec.path, sha256: hash };
+      console.log(
+        `  media ${spec.out.padEnd(28)} updated  ${(output.length / 1024).toFixed(0)} KB`,
+      );
+    } catch (error) {
+      failures.push(`${spec.out}: ${error.message}`);
+      if (previous[spec.out]) next[spec.out] = previous[spec.out];
+    }
+  }
+
+  const changed = JSON.stringify(previous) !== JSON.stringify(next);
+  if (changed) {
+    await writeFile(
+      MANIFEST_FILE,
+      `${JSON.stringify({ syncedAt: new Date().toISOString(), sources: next }, null, 2)}\n`,
+      'utf8',
+    );
+    console.log('  wrote scripts/media-manifest.json');
+  }
+
+  return failures;
+}
+
+async function main() {
+  const existing = await readJson(DATA_FILE, null);
+  const manifest = await readJson(MANIFEST_FILE, { sources: {} });
+  let failures = 0;
+  const tracked = PRODUCTS.filter((product) => product.releaseLimit > 0);
+
+  console.log('Syncing releases from GitHub:');
+  const products = {};
+  const errors = [];
+  for (const product of tracked) {
+    try {
+      products[product.id] = await fetchReleases(product);
+      const count = products[product.id].releases.length;
+      console.log(
+        `  ${product.id.padEnd(14)} ${String(count).padStart(2)} releases · latest ${products[product.id].latestTag ?? '—'}`,
+      );
+    } catch (error) {
+      const fallback = existing?.products?.[product.id];
+      if (fallback) products[product.id] = fallback;
+      errors.push(`${product.id}: ${error.message}`);
+      console.warn(`  ${product.id.padEnd(14)} sync failed — keeping saved feed (${error.message})`);
+      failures += 1;
+    }
   }
 
   const unchanged = existing && JSON.stringify(existing.products) === JSON.stringify(products);
   if (unchanged) {
     console.log('Release feed is already up to date — nothing to write.');
-    return;
+  } else if (Object.keys(products).length) {
+    const next = {
+      syncedAt: new Date().toISOString(),
+      source: 'github-releases-api',
+      products,
+    };
+    await writeFile(DATA_FILE, `${JSON.stringify(next, null, 2)}\n`, 'utf8');
+    console.log('Wrote src/data/releases.json.');
   }
 
-  const next = {
-    syncedAt: new Date().toISOString(),
-    source: 'github-releases-api',
-    products,
-  };
-  await writeFile(DATA_FILE, `${JSON.stringify(next, null, 2)}\n`, 'utf8');
-  console.log(`Wrote ${path.relative(ROOT, DATA_FILE)}.`);
+  console.log('Syncing app media from GitHub:');
+  const mediaFailures = await syncMedia(manifest);
+  failures += mediaFailures.length;
+
+  if (!Object.keys(products).length) {
+    console.error('Release sync failed for every app and no saved feed exists.');
+    process.exitCode = 1;
+  } else if (errors.length || mediaFailures.length) {
+    console.warn(`Completed with ${errors.length + mediaFailures.length} warning(s):`);
+    [...errors, ...mediaFailures].forEach((line) => console.warn(`  - ${line}`));
+  }
 }
 
 main().catch((error) => {
-  console.error(`Release sync failed: ${error.message}`);
+  console.error(`GitHub sync failed: ${error.message}`);
   process.exit(1);
 });

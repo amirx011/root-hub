@@ -3,39 +3,82 @@ import bundled from '../data/releases.json';
 import { OWNER, PRODUCTS } from '../data/products.js';
 import { flattenReleases, normalizeApiRelease } from '../lib/releases.js';
 
-const CACHE_KEY = 'root-store:release-feed:v1';
-const CACHE_TTL = 5 * 60 * 1000;
+/**
+ * GitHub is the source of truth. The bundled JSON is the offline fallback that
+ * CI refreshes regularly, while every page load revalidates against the GitHub
+ * Releases API using conditional requests (ETag), and re-checks periodically
+ * while the page stays open. A 304 response costs no API rate-limit budget.
+ */
+const STORAGE_KEY = 'root-store:github:releases:v2';
 const TRACKED_PRODUCTS = PRODUCTS.filter((product) => product.releaseLimit > 0);
+const POLL_INTERVAL_MS = 2 * 60 * 1000;
+const MIN_RECHECK_MS = 30 * 1000;
+const FAILURE_BACKOFF_MS = 5 * 60 * 1000;
 
-function readCache() {
+function readStore() {
   try {
-    const raw = sessionStorage.getItem(CACHE_KEY);
-    if (!raw) return null;
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return {};
     const parsed = JSON.parse(raw);
-    if (!parsed?.checkedAt || !parsed?.feed?.products) return null;
+    if (!parsed || typeof parsed !== 'object') return {};
     return parsed;
   } catch {
-    return null;
+    return {};
   }
 }
 
-function writeCache(feed, checkedAt) {
+function writeStore(store) {
   try {
-    sessionStorage.setItem(CACHE_KEY, JSON.stringify({ checkedAt, feed }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
   } catch {
-    /* Storage can be unavailable in private mode — the live state still works. */
+    /* Storage can be unavailable in private mode — live state still works. */
   }
 }
 
-async function fetchProductReleases(product, signal) {
+function latestTime(entry) {
+  const released = entry?.releases?.[0]?.publishedAt;
+  return released ? new Date(released).getTime() : 0;
+}
+
+function initialFeed() {
+  const store = readStore();
+  const products = {};
+  for (const product of TRACKED_PRODUCTS) {
+    const fromBundle = bundled.products?.[product.id] ?? { latestTag: null, releases: [] };
+    const cached = store[product.id];
+    const cachedEntry =
+      cached?.releases?.length > 0
+        ? { latestTag: cached.latestTag ?? cached.releases[0].tag, releases: cached.releases }
+        : null;
+    products[product.id] =
+      cachedEntry && latestTime(cachedEntry) >= latestTime(fromBundle) ? cachedEntry : fromBundle;
+  }
+
+  return {
+    syncedAt: bundled.syncedAt ?? null,
+    source: 'bundled',
+    products,
+  };
+}
+
+async function fetchProductReleases(product, cached, signal) {
+  const headers = { Accept: 'application/vnd.github+json' };
+  if (cached?.etag) headers['If-None-Match'] = cached.etag;
+
   const response = await fetch(
     `https://api.github.com/repos/${OWNER}/${product.repo}/releases?per_page=30`,
-    {
-      headers: { Accept: 'application/vnd.github+json' },
-      cache: 'no-store',
-      signal,
-    },
+    { headers, cache: 'no-store', signal },
   );
+
+  if (response.status === 304) {
+    if (!cached?.releases?.length) throw new Error(`${product.repo}: 304 without cached data`);
+    return {
+      etag: cached.etag,
+      latestTag: cached.latestTag ?? cached.releases[0].tag,
+      releases: cached.releases,
+    };
+  }
+
   if (!response.ok) throw new Error(`${product.repo}: ${response.status}`);
   const raw = await response.json();
   if (!Array.isArray(raw)) throw new Error(`${product.repo}: unexpected response`);
@@ -48,26 +91,28 @@ async function fetchProductReleases(product, signal) {
     .slice(0, product.releaseLimit);
 
   if (!releases.length) throw new Error(`${product.repo}: no releases`);
-  return { latestTag: releases[0].tag, releases };
+
+  return {
+    etag: response.headers.get('ETag') || cached?.etag || null,
+    latestTag: releases[0].tag,
+    releases,
+  };
 }
 
-/**
- * The bundled JSON is the offline source of truth. On top of it, the hook asks
- * GitHub for the newest releases so a fresh tag shows up even before the next
- * scheduled sync commits it to the repository.
- */
 export function useReleaseFeed() {
-  const cached = useMemo(() => readCache(), []);
-  const [feed, setFeed] = useState(() => cached?.feed ?? bundled);
-  const [status, setStatus] = useState(() => (cached ? 'cached' : 'checking'));
-  const [lastChecked, setLastChecked] = useState(() => cached?.checkedAt ?? null);
+  const [feed, setFeed] = useState(initialFeed);
+  const [status, setStatus] = useState('checking');
+  const [lastChecked, setLastChecked] = useState(null);
   const [isChecking, setIsChecking] = useState(false);
   const inFlight = useRef(false);
   const abortRef = useRef(null);
+  const lastRunRef = useRef(0);
+  const lastFailureRef = useRef(0);
 
   const refresh = useCallback(async () => {
     if (inFlight.current) return;
     inFlight.current = true;
+    lastRunRef.current = Date.now();
     setIsChecking(true);
     setStatus('checking');
 
@@ -75,50 +120,81 @@ export function useReleaseFeed() {
     abortRef.current = controller;
 
     try {
+      const store = readStore();
       const results = await Promise.allSettled(
-        TRACKED_PRODUCTS.map((product) => fetchProductReleases(product, controller.signal)),
+        TRACKED_PRODUCTS.map((product) =>
+          fetchProductReleases(product, store[product.id], controller.signal),
+        ),
       );
+      if (controller.signal.aborted) return;
+
       const fulfilled = results.filter((result) => result.status === 'fulfilled');
       if (!fulfilled.length) throw new Error('GitHub is unreachable');
 
+      const checkedAt = new Date().toISOString();
       const freshProducts = {};
+      const nextStore = { ...store };
+
       TRACKED_PRODUCTS.forEach((product, index) => {
         const result = results[index];
-        if (result.status === 'fulfilled') freshProducts[product.id] = result.value;
+        if (result.status !== 'fulfilled') return;
+        const { etag, latestTag, releases } = result.value;
+        freshProducts[product.id] = { latestTag, releases };
+        nextStore[product.id] = { etag, latestTag, releases, checkedAt };
       });
 
-      const checkedAt = new Date().toISOString();
-      setFeed((previous) => {
-        const next = {
-          ...previous,
-          source: 'github-releases-api',
-          products: { ...previous.products, ...freshProducts },
-        };
-        writeCache(next, checkedAt);
-        return next;
-      });
+      writeStore(nextStore);
+      setFeed((previous) => ({
+        ...previous,
+        source: 'github-releases-api',
+        checkedAt,
+        products: { ...previous.products, ...freshProducts },
+      }));
       setLastChecked(checkedAt);
       setStatus('live');
+      lastFailureRef.current = 0;
     } catch {
-      setStatus('offline');
+      if (!controller.signal.aborted) {
+        setStatus('offline');
+        lastFailureRef.current = Date.now();
+      }
     } finally {
       inFlight.current = false;
       setIsChecking(false);
-      abortRef.current = null;
+      if (abortRef.current === controller) abortRef.current = null;
     }
   }, []);
 
   useEffect(() => {
-    const cache = readCache();
-    const isFresh = cache && Date.now() - new Date(cache.checkedAt).getTime() < CACHE_TTL;
-    if (isFresh) {
-      setFeed(cache.feed);
-      setStatus('cached');
-      setLastChecked(cache.checkedAt);
-      return undefined;
-    }
     refresh();
-    return () => abortRef.current?.abort();
+
+    const revalidate = (force = false) => {
+      if (document.visibilityState === 'hidden' || inFlight.current) return;
+      const now = Date.now();
+      if (now - lastRunRef.current < MIN_RECHECK_MS) return;
+      if (!force && lastFailureRef.current && now - lastFailureRef.current < FAILURE_BACKOFF_MS) {
+        return;
+      }
+      refresh();
+    };
+
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') revalidate();
+    };
+    const onOnline = () => revalidate(true);
+
+    const timer = window.setInterval(() => revalidate(), POLL_INTERVAL_MS);
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('focus', onVisibility);
+
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('focus', onVisibility);
+      abortRef.current?.abort();
+    };
   }, [refresh]);
 
   const releases = useMemo(() => flattenReleases(feed), [feed]);

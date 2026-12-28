@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { I18nProvider, useI18n } from './i18n/index.jsx';
+import { useI18n } from './i18n/index.jsx';
 import { useReleaseFeed } from './hooks/useReleaseFeed.js';
 import { Header } from './components/Header.jsx';
 import { SignalBar } from './components/SignalBar.jsx';
@@ -11,7 +11,7 @@ import { AboutSection } from './components/AboutSection.jsx';
 import { Footer } from './components/Footer.jsx';
 import { DownloadDialog } from './components/DownloadDialog.jsx';
 
-function RootStore() {
+export default function App() {
   const { t } = useI18n();
   const releaseFeed = useReleaseFeed();
   const [download, setDownload] = useState(null);
@@ -43,13 +43,5 @@ function RootStore() {
 
       <DownloadDialog open={download} feed={releaseFeed.feed} onClose={closeDownload} />
     </div>
-  );
-}
-
-export default function App() {
-  return (
-    <I18nProvider>
-      <RootStore />
-    </I18nProvider>
   );
 }

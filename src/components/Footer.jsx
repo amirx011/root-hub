@@ -4,8 +4,8 @@ import { formatNumber } from '../lib/releases.js';
 import { ArrowUp, ArrowUpRight, RootMark } from './Icons.jsx';
 
 export function Footer() {
-  const { t, lang } = useI18n();
-  const year = formatNumber(new Date().getFullYear(), lang, { useGrouping: false });
+  const { t } = useI18n();
+  const year = formatNumber(new Date().getFullYear(), { useGrouping: false });
 
   return (
     <footer className="site-footer">
@@ -14,7 +14,7 @@ export function Footer() {
           <div className="site-footer__brand">
             <a className="brand" href="#top" aria-label="Root Store — home">
               <RootMark className="brand__mark" size={34} />
-              <span className="brand__word" lang="en" dir="ltr">
+              <span className="brand__word">
                 Root<span className="brand__word-accent">Store</span>
               </span>
             </a>
