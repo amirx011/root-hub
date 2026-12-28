@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-28T14:27:34.418Z",
+  "syncedAt": "2026-12-28T18:26:35.773Z",
   "sources": {
     "icon-darky-android.webp": {
       "repo": "Darky-Android",
@@ -9,7 +9,7 @@
     "darky-android-banner.webp": {
       "repo": "Darky-Android",
       "path": "assets/banner.png",
-      "sha256": "b61a86dc69043ca0b33ab4cc785ed0a3f67c28a1804402aeb179825dcc0b09e6"
+      "sha256": "b98c7e466445bc93ed76a784f1299eb03181a4035b41e1c81d64a968d69760b4"
     },
     "icon-infinit.webp": {
       "repo": "infinit",
