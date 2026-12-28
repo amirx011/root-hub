@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-28T14:01:41.358Z",
+  "syncedAt": "2026-12-28T14:03:53.373Z",
   "source": "github-releases-api",
   "products": {
     "darky-android": {
-      "etag": "\"44b71fda69180c118de2cab7e1dcd8f3fd32a40fc5748ace0007e678f80953c5\"",
+      "etag": "W/\"44b71fda69180c118de2cab7e1dcd8f3fd32a40fc5748ace0007e678f80953c5\"",
       "latestTag": "v1.0.0",
       "releases": [
         {
@@ -165,7 +165,7 @@
       ]
     },
     "infinit": {
-      "etag": "\"b10e66de48ec9e788655be15a84b576c9721a05125f5288848171bf4da355391\"",
+      "etag": "W/\"b10e66de48ec9e788655be15a84b576c9721a05125f5288848171bf4da355391\"",
       "latestTag": "v1.2",
       "releases": [
         {
@@ -572,7 +572,7 @@
       ]
     },
     "darky": {
-      "etag": "\"acb8b109d1477430ebdc47d4cb4bd53135c85dc3bb6503222f45247314e2317e\"",
+      "etag": "W/\"acb8b109d1477430ebdc47d4cb4bd53135c85dc3bb6503222f45247314e2317e\"",
       "latestTag": "v0.4.3",
       "releases": [
         {
