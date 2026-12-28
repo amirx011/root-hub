@@ -4,10 +4,10 @@ on:
   push:
     branches: [main]
   schedule:
-    # Keep the bundled release feed and mirrored app media fresh even when
-    # nothing in this repository changes. The site also revalidates directly
-    # against GitHub in every visitor's browser.
-    - cron: '*/15 * * * *'
+    # Refresh the bundled release feed and mirrored app media once a day even
+    # when nothing in this repository changes. The site also revalidates
+    # directly against GitHub in every visitor's browser.
+    - cron: '17 3 * * *'
   workflow_dispatch:
 
 permissions:

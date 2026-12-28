@@ -6,8 +6,8 @@
  *   2. public/images/*.webp + scripts/media-manifest.json — icons, banners and
  *      screenshots re-encoded from the app repositories
  *
- * Run by the Pages workflow on every push, every 15 minutes and on manual
- * dispatch. Media files are only rewritten when their source bytes change.
+ * Run by the Pages workflow on every push, once a day and on manual dispatch.
+ * Media files are only rewritten when their source bytes change.
  *
  * Usage:
  *   node scripts/sync-releases.mjs

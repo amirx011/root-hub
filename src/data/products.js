@@ -11,29 +11,7 @@ export const SITE_REPO = `https://github.com/${OWNER}/Root-Store`;
  * store's own editorial description of each app.
  */
 export const PRODUCTS = [
-  {
-    id: 'darky-android',
-    repo: 'Darky-Android',
-    name: 'Darky for Android',
-    filterLabel: 'Darky Android',
-    accent: '#8fa8ff',
-    tone: 'blue',
-    featured: true,
-    span: 'wide',
-    releaseLimit: 6,
-    category: 'Terminal · Linux environment',
-    tagline: 'A full Linux environment, built for Android.',
-    description:
-      'A native Rust terminal with Debian 13 (trixie) bundled. No root, no PC: tabs, split panes, SSH/SFTP, BiDi text and real apt packages in your pocket.',
-    features: ['Debian 13 · proot', 'Native Rust + wgpu', 'No root required'],
-    platforms: ['Android'],
-    requirements: 'Android 8.0+ · arm64-v8a / x86_64',
-    license: 'GPL-3.0-or-later',
-    icon: 'images/icon-darky-android.webp',
-    media: 'images/darky-android-banner.webp',
-    mediaAlt:
-      'Darky for Android poster with two phones showing a Debian 13 terminal and the command palette',
-  },
+
   {
     id: 'infinit',
     repo: 'infinit',
@@ -42,7 +20,7 @@ export const PRODUCTS = [
     accent: '#6f8cff',
     tone: 'indigo',
     featured: true,
-    span: 'narrow',
+    span: 'wide',
     releaseLimit: 6,
     category: 'Math workbench',
     tagline: 'Exact answers. Every step.',
@@ -56,6 +34,29 @@ export const PRODUCTS = [
     media: 'images/infinit-overview.webp',
     mediaAlt:
       'infinit workbench showing an exact differential equation solution on desktop and phone',
+  },
+  {
+    id: 'darky-android',
+    repo: 'Darky-Android',
+    name: 'Darky for Android',
+    filterLabel: 'Darky Android',
+    accent: '#8fa8ff',
+    tone: 'blue',
+    featured: true,
+    span: 'narrow',
+    releaseLimit: 6,
+    category: 'Terminal · Linux environment',
+    tagline: 'A full Linux environment, built for Android.',
+    description:
+      'A native Rust terminal with Debian 13 (trixie) bundled. No root, no PC: tabs, split panes, SSH/SFTP, BiDi text and real apt packages in your pocket.',
+    features: ['Debian 13 · proot', 'Native Rust + wgpu', 'No root required'],
+    platforms: ['Android'],
+    requirements: 'Android 8.0+ · arm64-v8a / x86_64',
+    license: 'GPL-3.0-or-later',
+    icon: 'images/icon-darky-android.webp',
+    media: 'images/darky-android-banner.webp',
+    mediaAlt:
+      'Darky for Android poster with two phones showing a Debian 13 terminal and the command palette',
   },
   {
     id: 'darky',
