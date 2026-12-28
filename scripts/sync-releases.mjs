@@ -86,13 +86,6 @@ const MEDIA = [
     resize: { width: 1200, withoutEnlargement: true },
     quality: 82,
   },
-  {
-    out: 'avatar.webp',
-    repo: 'pixie-plm',
-    path: 'assets/avatar.jpg',
-    resize: { width: 160, height: 160, fit: 'cover', position: 'centre' },
-    quality: 86,
-  },
 ];
 
 function sanitizeRelease(product, raw) {
@@ -201,7 +194,7 @@ async function sha256(buffer) {
 async function syncMedia(manifest) {
   await mkdir(IMAGES_DIR, { recursive: true });
   const previous = manifest.sources ?? {};
-  const next = { ...previous };
+  const next = {};
   const failures = [];
 
   for (const spec of MEDIA) {

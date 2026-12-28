@@ -139,25 +139,26 @@
   overflow-wrap: anywhere;
 }
 
-.term__out--who {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.term__row {
+  display: grid;
+  grid-template-columns: 108px 58px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: baseline;
+  line-height: 1.7;
+}
+
+.term__app {
   color: var(--text);
   font-weight: 500;
+  white-space: nowrap;
 }
 
-.term__avatar {
-  flex: none;
-  width: 30px;
-  height: 30px;
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
-  object-fit: cover;
-}
-
-.term__out--accent {
+.term__ver {
   color: var(--lime);
+}
+
+.term__platforms {
+  color: var(--muted);
 }
 
 .term__line--cursor {
@@ -257,6 +258,11 @@
 
   .term__line {
     gap: 0 6px;
+  }
+
+  .term__row {
+    grid-template-columns: 94px 52px minmax(0, 1fr);
+    column-gap: 8px;
   }
 
   .principle {

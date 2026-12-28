@@ -36,7 +36,7 @@ export default function App() {
         <Marquee />
         <AppsSection feed={releaseFeed.feed} onDownload={openDownload} />
         <ReleasesSection data={releaseFeed} onDownload={openDownload} />
-        <AboutSection />
+        <AboutSection feed={releaseFeed.feed} />
       </main>
 
       <Footer />

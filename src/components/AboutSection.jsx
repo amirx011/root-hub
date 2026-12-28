@@ -1,14 +1,13 @@
 import { useI18n } from '../i18n/index.jsx';
-import { GITHUB_PROFILE } from '../data/products.js';
-import { assetUrl } from '../lib/asset.js';
-import { formatNumber } from '../lib/releases.js';
+import { GITHUB_PROFILE, PRODUCTS } from '../data/products.js';
+import { formatNumber, latestForProduct, prettyVersion } from '../lib/releases.js';
 import { ArrowUpRight } from './Icons.jsx';
 import { Reveal } from './Reveal.jsx';
 
-function Prompt() {
+function Prompt({ user }) {
   return (
     <span className="term__prompt" aria-hidden="true">
-      <span className="term__user">amir@root-store</span>
+      <span className="term__user">{user}</span>
       <span className="term__punct">:</span>
       <span className="term__path">~</span>
       <span className="term__sign">$</span>
@@ -16,10 +15,11 @@ function Prompt() {
   );
 }
 
-export function AboutSection() {
+export function AboutSection({ feed }) {
   const { t } = useI18n();
   const principles = t('about.principles');
-  const aboutLines = t('about.aboutLines');
+  const storeLines = t('about.storeLines');
+  const promptUser = t('about.promptUser');
 
   return (
     <section className="section about" id="about" aria-labelledby="about-title">
@@ -50,40 +50,34 @@ export function AboutSection() {
 
             <div className="terminal__body">
               <p className="term__line">
-                <Prompt />
-                <span className="term__cmd">{t('about.cmdWho')}</span>
+                <Prompt user={promptUser} />
+                <span className="term__cmd">{t('about.cmdList')}</span>
               </p>
-              <p className="term__out term__out--who">
-                <img
-                  className="term__avatar"
-                  src={assetUrl('images/avatar.webp')}
-                  alt=""
-                  width="30"
-                  height="30"
-                />
-                {t('about.whoOut')}
-              </p>
+              {PRODUCTS.map((product) => {
+                const latest = latestForProduct(feed, product.id);
+                return (
+                  <p className="term__out term__row" key={product.id}>
+                    <span className="term__app">{product.id}</span>
+                    <span className="term__ver">
+                      {latest ? prettyVersion(latest.tag) : t('about.listSource')}
+                    </span>
+                    <span className="term__platforms">{product.platforms.join(' · ')}</span>
+                  </p>
+                );
+              })}
 
               <p className="term__line">
-                <Prompt />
-                <span className="term__cmd">{t('about.cmdAbout')}</span>
+                <Prompt user={promptUser} />
+                <span className="term__cmd">{t('about.cmdStore')}</span>
               </p>
-              {aboutLines.map((line) => (
+              {storeLines.map((line) => (
                 <p className="term__out" key={line}>
                   {line}
                 </p>
               ))}
 
-              <p className="term__line">
-                <Prompt />
-                <span className="term__cmd">{t('about.cmdLs')}</span>
-              </p>
-              <p className="term__out term__out--accent">
-                {t('about.lsOut')}
-              </p>
-
               <p className="term__line term__line--cursor" aria-hidden="true">
-                <Prompt />
+                <Prompt user={promptUser} />
                 <span className="term__cursor" />
               </p>
             </div>

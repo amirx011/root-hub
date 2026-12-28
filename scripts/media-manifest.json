@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-28T13:54:53.968Z",
+  "syncedAt": "2026-12-28T14:27:34.418Z",
   "sources": {
     "icon-darky-android.webp": {
       "repo": "Darky-Android",
@@ -40,11 +40,6 @@
       "repo": "pixie-plm",
       "path": "assets/background.jpg",
       "sha256": "23be575a81edac792955517aead9fbc6aefbc325e614a5a0331563c473599f8e"
-    },
-    "avatar.webp": {
-      "repo": "pixie-plm",
-      "path": "assets/avatar.jpg",
-      "sha256": "40bf5e91a9697ce103d1093b4e4417ed2a86f31e5c2226f3a1b97fe2a2ab6e18"
     }
   }
 }

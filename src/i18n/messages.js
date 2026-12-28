@@ -122,16 +122,15 @@ export const messages = {
     index: '03 / Behind the store',
     title: 'Independent by design.',
     lead: 'No investors, no growth hacks, no dark patterns. Just carefully built software, released when it is ready.',
-    terminalTitle: 'amir@root-store: ~',
-    cmdWho: 'whoami',
-    whoOut: 'Amir Mohammad Ziaei Nia',
-    cmdAbout: 'cat about.txt',
-    aboutLines: [
-      'Computer engineering student building reliable software in C++ & Rust.',
-      'Open-source enthusiast. I design, build and ship every app in this store.',
+    terminalTitle: 'root@store: ~',
+    promptUser: 'root@store',
+    cmdList: 'root-store list',
+    listSource: 'source',
+    cmdStore: 'cat store.txt',
+    storeLines: [
+      'Independent software, built from the root up.',
+      'Four apps. Three platforms. Zero trackers.',
     ],
-    cmdLs: 'ls ~/apps',
-    lsOut: 'darky-android  infinit  darky  pixie-plm',
     principles: [
       {
         title: 'Local-first',
