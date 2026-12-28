@@ -48,7 +48,11 @@ function initialFeed() {
     const cached = store[product.id];
     const cachedEntry =
       cached?.releases?.length > 0
-        ? { latestTag: cached.latestTag ?? cached.releases[0].tag, releases: cached.releases }
+        ? {
+            etag: cached.etag ?? null,
+            latestTag: cached.latestTag ?? cached.releases[0].tag,
+            releases: cached.releases,
+          }
         : null;
     products[product.id] =
       cachedEntry && latestTime(cachedEntry) >= latestTime(fromBundle) ? cachedEntry : fromBundle;
@@ -123,7 +127,14 @@ export function useReleaseFeed() {
       const store = readStore();
       const results = await Promise.allSettled(
         TRACKED_PRODUCTS.map((product) =>
-          fetchProductReleases(product, store[product.id], controller.signal),
+          // On a first visit there is no localStorage entry yet; fall back to
+          // the ETag shipped with the bundled feed so the very first check is
+          // conditional (a 304 doesn't consume GitHub's rate limit).
+          fetchProductReleases(
+            product,
+            store[product.id] ?? bundled.products?.[product.id],
+            controller.signal,
+          ),
         ),
       );
       if (controller.signal.aborted) return;

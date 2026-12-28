@@ -147,7 +147,28 @@ async function fetchReleases(product) {
     .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
     .slice(0, product.releaseLimit);
 
+  // GitHub's ETag depends on whether the request is authenticated, so grab
+  // the public validator that a browser will see. Seeding it lets the first
+  // page view make a conditional request (304s don't use rate-limit budget).
+  let etag = null;
+  try {
+    const publicResponse = await fetch(url, {
+      headers: {
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'root-store-release-sync',
+      },
+    });
+    if (publicResponse.ok) {
+      etag = publicResponse.headers.get('etag');
+      await publicResponse.arrayBuffer();
+    }
+  } catch {
+    /* Without a seeded ETag the browser still revalidates with localStorage. */
+  }
+
   return {
+    etag,
     latestTag: releases[0]?.tag ?? null,
     releases,
   };
@@ -236,8 +257,14 @@ async function main() {
   const errors = [];
   for (const product of tracked) {
     try {
-      products[product.id] = await fetchReleases(product);
-      const count = products[product.id].releases.length;
+      const fetched = await fetchReleases(product);
+      // Keep the previous validator if the public ETag probe was rate-limited,
+      // so a transient probe failure doesn't churn the committed feed.
+      if (!fetched.etag && existing?.products?.[product.id]?.etag) {
+        fetched.etag = existing.products[product.id].etag;
+      }
+      products[product.id] = fetched;
+      const count = fetched.releases.length;
       console.log(
         `  ${product.id.padEnd(14)} ${String(count).padStart(2)} releases · latest ${products[product.id].latestTag ?? '—'}`,
       );
