@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-28T14:14:00.027Z",
+  "syncedAt": "2026-12-28T15:02:57.226Z",
   "source": "github-releases-api",
   "products": {
     "infinit": {
@@ -410,7 +410,7 @@
       ]
     },
     "darky-android": {
-      "etag": "\"44b71fda69180c118de2cab7e1dcd8f3fd32a40fc5748ace0007e678f80953c5\"",
+      "etag": "\"2c58af252e34072e0cd029b229e89213c61c65716e4cd2f97b70fa0911cddbe9\"",
       "latestTag": "v1.0.0",
       "releases": [
         {
