@@ -1,0 +1,32 @@
+{
+  "name": "root-store",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Root Store — independent apps by @amirx011, with direct downloads and live release notes.",
+  "homepage": "https://amirx011.github.io/Root-Store/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/amirx011/Root-Store.git"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "sync:releases": "node scripts/sync-releases.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/space-grotesk": "^6.0.1",
+    "@fontsource-variable/vazirmatn": "^6.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "vite": "^8.4.6"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

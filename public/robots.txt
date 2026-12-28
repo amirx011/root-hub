@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amirx011.github.io/Root-Store/sitemap.xml

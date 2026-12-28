@@ -1,0 +1,694 @@
+{
+  "syncedAt": "2026-12-28T13:23:32.777Z",
+  "source": "github-releases-api",
+  "products": {
+    "darky-android": {
+      "latestTag": "v1.0.0",
+      "releases": [
+        {
+          "id": "499882350",
+          "tag": "v1.0.0",
+          "name": "Darky Android 1.0.0",
+          "publishedAt": "2026-12-27T18:41:59Z",
+          "url": "https://github.com/amirx011/Darky-Android/releases/tag/v1.0.0",
+          "isPrerelease": false,
+          "body": "**Full Changelog**: https://github.com/amirx011/Darky-Android/compare/v0.5.0...v1.0.0",
+          "assets": [
+            {
+              "name": "darky-android-1.0.0-arm64-v8a.apk",
+              "size": 87119472,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v1.0.0/darky-android-1.0.0-arm64-v8a.apk"
+            },
+            {
+              "name": "darky-android-1.0.0-x86_64.apk",
+              "size": 89810529,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v1.0.0/darky-android-1.0.0-x86_64.apk"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 197,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v1.0.0/SHA256SUMS"
+            }
+          ]
+        },
+        {
+          "id": "497237435",
+          "tag": "v0.5.0",
+          "name": "Darky Android 0.5.0",
+          "publishedAt": "2026-12-25T11:06:48Z",
+          "url": "https://github.com/amirx011/Darky-Android/releases/tag/v0.5.0",
+          "isPrerelease": false,
+          "body": "**Full Changelog**: https://github.com/amirx011/Darky-Android/compare/v0.4.3...v0.5.0",
+          "assets": [
+            {
+              "name": "darky-android-0.5.0-arm64-v8a.apk",
+              "size": 86955632,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.5.0/darky-android-0.5.0-arm64-v8a.apk"
+            },
+            {
+              "name": "darky-android-0.5.0-x86_64.apk",
+              "size": 89630305,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.5.0/darky-android-0.5.0-x86_64.apk"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 197,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.5.0/SHA256SUMS"
+            }
+          ]
+        },
+        {
+          "id": "496515928",
+          "tag": "v0.4.3",
+          "name": "Darky Android 0.4.3",
+          "publishedAt": "2026-12-24T19:13:44Z",
+          "url": "https://github.com/amirx011/Darky-Android/releases/tag/v0.4.3",
+          "isPrerelease": false,
+          "body": "**Full Changelog**: https://github.com/amirx011/Darky-Android/compare/v0.4.2...v0.4.3",
+          "assets": [
+            {
+              "name": "darky-android-0.4.3-arm64-v8a.apk",
+              "size": 113812886,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.3/darky-android-0.4.3-arm64-v8a.apk"
+            },
+            {
+              "name": "darky-android-0.4.3-x86_64.apk",
+              "size": 117372295,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.3/darky-android-0.4.3-x86_64.apk"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 197,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.3/SHA256SUMS"
+            }
+          ]
+        },
+        {
+          "id": "496029544",
+          "tag": "v0.4.2",
+          "name": "Darky Android 0.4.2",
+          "publishedAt": "2026-12-24T11:35:36Z",
+          "url": "https://github.com/amirx011/Darky-Android/releases/tag/v0.4.2",
+          "isPrerelease": false,
+          "body": "**Full Changelog**: https://github.com/amirx011/Darky-Android/compare/v0.4.1...v0.4.2",
+          "assets": [
+            {
+              "name": "darky-android-0.4.2-arm64-v8a.apk",
+              "size": 113579179,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.2/darky-android-0.4.2-arm64-v8a.apk"
+            },
+            {
+              "name": "darky-android-0.4.2-x86_64.apk",
+              "size": 117245093,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.2/darky-android-0.4.2-x86_64.apk"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 197,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.2/SHA256SUMS"
+            }
+          ]
+        },
+        {
+          "id": "495358142",
+          "tag": "v0.4.1",
+          "name": "Darky Android 0.4.1",
+          "publishedAt": "2026-12-23T23:11:18Z",
+          "url": "https://github.com/amirx011/Darky-Android/releases/tag/v0.4.1",
+          "isPrerelease": false,
+          "body": "Manual release from `73c7361`. APKs are debug-signed because no release keystore secret was available for this run.",
+          "assets": [
+            {
+              "name": "darky-android-0.4.1-arm64-v8a.apk",
+              "size": 82674859,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.1/darky-android-0.4.1-arm64-v8a.apk"
+            },
+            {
+              "name": "darky-android-0.4.1-x86_64.apk",
+              "size": 85492901,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.1/darky-android-0.4.1-x86_64.apk"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 197,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.1/SHA256SUMS"
+            }
+          ]
+        },
+        {
+          "id": "495234685",
+          "tag": "v0.4.0",
+          "name": "Darky Android 0.4.0",
+          "publishedAt": "2026-12-23T21:08:29Z",
+          "url": "https://github.com/amirx011/Darky-Android/releases/tag/v0.4.0",
+          "isPrerelease": false,
+          "body": "Manual release from `b1c08a7`. APKs are debug-signed because no release keystore secret was available for this run.",
+          "assets": [
+            {
+              "name": "darky-android-0.4.0-arm64-v8a.apk",
+              "size": 82891947,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.0/darky-android-0.4.0-arm64-v8a.apk"
+            },
+            {
+              "name": "darky-android-0.4.0-x86_64.apk",
+              "size": 85525669,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.0/darky-android-0.4.0-x86_64.apk"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 197,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v0.4.0/SHA256SUMS"
+            }
+          ]
+        }
+      ]
+    },
+    "infinit": {
+      "latestTag": "v1.2",
+      "releases": [
+        {
+          "id": "499530647",
+          "tag": "v1.2",
+          "name": "infinit 1.2",
+          "publishedAt": "2026-12-27T12:31:35Z",
+          "url": "https://github.com/amirx011/infinit/releases/tag/v1.2",
+          "isPrerelease": false,
+          "body": "**Study library:** `site-v1.3.0` from the private `infinit-study` repository.\nSHA-256: `02f7fdf930e0a8ae46df0644989f51f50a3125163ce7ecc9e223f4f2f74e59c4` (3138024 bytes)\n\n\n**Full Changelog**: https://github.com/amirx011/infinit/compare/v1.1.9...v1.2",
+          "assets": [
+            {
+              "name": "infinit-1.2.0-1.x86_64.rpm",
+              "size": 60555491,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.2/infinit-1.2.0-1.x86_64.rpm"
+            },
+            {
+              "name": "infinit-1.2.0-android-arm64-v8a.apk",
+              "size": 58693910,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.2/infinit-1.2.0-android-arm64-v8a.apk"
+            },
+            {
+              "name": "infinit-1.2.0-android-x86_64.apk",
+              "size": 62120293,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.2/infinit-1.2.0-android-x86_64.apk"
+            },
+            {
+              "name": "infinit-1.2.0-android.apk",
+              "size": 94658806,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.2/infinit-1.2.0-android.apk"
+            },
+            {
+              "name": "infinit-1.2.0-linux-x64.tar.gz",
+              "size": 60803164,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.2/infinit-1.2.0-linux-x64.tar.gz"
+            },
+            {
+              "name": "infinit-1.2.0-Setup.exe",
+              "size": 44033071,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.2/infinit-1.2.0-Setup.exe"
+            },
+            {
+              "name": "infinit-1.2.0-x86_64.AppImage",
+              "size": 57772536,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.2/infinit-1.2.0-x86_64.AppImage"
+            },
+            {
+              "name": "infinit-1.2.0.cdx.json",
+              "size": 2967,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.2/infinit-1.2.0.cdx.json"
+            },
+            {
+              "name": "infinit-1.2.0.spdx.json",
+              "size": 6372,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.2/infinit-1.2.0.spdx.json"
+            },
+            {
+              "name": "infinit-windows-portable.zip",
+              "size": 63106981,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.2/infinit-windows-portable.zip"
+            },
+            {
+              "name": "infinit_1.2.0-1_amd64.deb",
+              "size": 52593878,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.2/infinit_1.2.0-1_amd64.deb"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 872,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.2/SHA256SUMS"
+            },
+            {
+              "name": "THIRD_PARTY_NOTICES.md",
+              "size": 3918,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.2/THIRD_PARTY_NOTICES.md"
+            }
+          ]
+        },
+        {
+          "id": "496068575",
+          "tag": "v1.1.9",
+          "name": "infinit 1.1.9",
+          "publishedAt": "2026-12-24T12:12:41Z",
+          "url": "https://github.com/amirx011/infinit/releases/tag/v1.1.9",
+          "isPrerelease": false,
+          "body": "**Study library:** `site-v1.3.0` from the private `infinit-study` repository.\nSHA-256: `02f7fdf930e0a8ae46df0644989f51f50a3125163ce7ecc9e223f4f2f74e59c4` (3138024 bytes)\n\n\n**Full Changelog**: https://github.com/amirx011/infinit/compare/v1.1.8...v1.1.9",
+          "assets": [
+            {
+              "name": "infinit-1.1.9-1.x86_64.rpm",
+              "size": 60343398,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.9/infinit-1.1.9-1.x86_64.rpm"
+            },
+            {
+              "name": "infinit-1.1.9-android-arm64-v8a.apk",
+              "size": 58742532,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.9/infinit-1.1.9-android-arm64-v8a.apk"
+            },
+            {
+              "name": "infinit-1.1.9-android-x86_64.apk",
+              "size": 62141166,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.9/infinit-1.1.9-android-x86_64.apk"
+            },
+            {
+              "name": "infinit-1.1.9-android.apk",
+              "size": 94217309,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.9/infinit-1.1.9-android.apk"
+            },
+            {
+              "name": "infinit-1.1.9-linux-x64.tar.gz",
+              "size": 60578662,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.9/infinit-1.1.9-linux-x64.tar.gz"
+            },
+            {
+              "name": "infinit-1.1.9-Setup.exe",
+              "size": 44279012,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.9/infinit-1.1.9-Setup.exe"
+            },
+            {
+              "name": "infinit-1.1.9-x86_64.AppImage",
+              "size": 57616888,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.9/infinit-1.1.9-x86_64.AppImage"
+            },
+            {
+              "name": "infinit-1.1.9.cdx.json",
+              "size": 2967,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.9/infinit-1.1.9.cdx.json"
+            },
+            {
+              "name": "infinit-1.1.9.spdx.json",
+              "size": 6372,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.9/infinit-1.1.9.spdx.json"
+            },
+            {
+              "name": "infinit-windows-portable.zip",
+              "size": 63212979,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.9/infinit-windows-portable.zip"
+            },
+            {
+              "name": "infinit_1.1.9-1_amd64.deb",
+              "size": 52588704,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.9/infinit_1.1.9-1_amd64.deb"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 872,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.9/SHA256SUMS"
+            },
+            {
+              "name": "THIRD_PARTY_NOTICES.md",
+              "size": 3918,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.9/THIRD_PARTY_NOTICES.md"
+            }
+          ]
+        },
+        {
+          "id": "493379254",
+          "tag": "v1.1.8",
+          "name": "infinit 1.1.8",
+          "publishedAt": "2026-12-22T19:07:09Z",
+          "url": "https://github.com/amirx011/infinit/releases/tag/v1.1.8",
+          "isPrerelease": false,
+          "body": "**Study library:** `site-v1.3.0` from the private `infinit-study` repository.\nSHA-256: `02f7fdf930e0a8ae46df0644989f51f50a3125163ce7ecc9e223f4f2f74e59c4` (3138024 bytes)\n\n\n**Full Changelog**: https://github.com/amirx011/infinit/compare/v1.1.7...v1.1.8",
+          "assets": [
+            {
+              "name": "infinit-1.1.8-1.x86_64.rpm",
+              "size": 58921819,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.8/infinit-1.1.8-1.x86_64.rpm"
+            },
+            {
+              "name": "infinit-1.1.8-android-arm64-v8a.apk",
+              "size": 57832142,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.8/infinit-1.1.8-android-arm64-v8a.apk"
+            },
+            {
+              "name": "infinit-1.1.8-android-x86_64.apk",
+              "size": 61187896,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.8/infinit-1.1.8-android-x86_64.apk"
+            },
+            {
+              "name": "infinit-1.1.8-android.apk",
+              "size": 92146704,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.8/infinit-1.1.8-android.apk"
+            },
+            {
+              "name": "infinit-1.1.8-linux-x64.tar.gz",
+              "size": 59142774,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.8/infinit-1.1.8-linux-x64.tar.gz"
+            },
+            {
+              "name": "infinit-1.1.8-Setup.exe",
+              "size": 43249496,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.8/infinit-1.1.8-Setup.exe"
+            },
+            {
+              "name": "infinit-1.1.8-x86_64.AppImage",
+              "size": 56289784,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.8/infinit-1.1.8-x86_64.AppImage"
+            },
+            {
+              "name": "infinit-windows-portable.zip",
+              "size": 61778971,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.8/infinit-windows-portable.zip"
+            },
+            {
+              "name": "infinit_1.1.8-1_amd64.deb",
+              "size": 51325454,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.8/infinit_1.1.8-1_amd64.deb"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 776,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.8/SHA256SUMS"
+            }
+          ]
+        },
+        {
+          "id": "491016810",
+          "tag": "v1.1.7",
+          "name": "infinit 1.1.7",
+          "publishedAt": "2026-12-21T10:12:59Z",
+          "url": "https://github.com/amirx011/infinit/releases/tag/v1.1.7",
+          "isPrerelease": false,
+          "body": "**Study library:** `site-v1.2.0` from the private `infinit-study` repository.\nSHA-256: `2d9e6366d9895c90c9b6a46c1bc48bf37280f5526391d6db5a9c5bd180f94e77` (2656806 bytes)\n\n\n**Full Changelog**: https://github.com/amirx011/infinit/compare/v1.1.6...v1.1.7",
+          "assets": [
+            {
+              "name": "infinit-1.1.7-1.x86_64.rpm",
+              "size": 57806399,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.7/infinit-1.1.7-1.x86_64.rpm"
+            },
+            {
+              "name": "infinit-1.1.7-android-arm64-v8a.apk",
+              "size": 56890952,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.7/infinit-1.1.7-android-arm64-v8a.apk"
+            },
+            {
+              "name": "infinit-1.1.7-android-x86_64.apk",
+              "size": 60163751,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.7/infinit-1.1.7-android-x86_64.apk"
+            },
+            {
+              "name": "infinit-1.1.7-android.apk",
+              "size": 90240845,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.7/infinit-1.1.7-android.apk"
+            },
+            {
+              "name": "infinit-1.1.7-linux-x64.tar.gz",
+              "size": 58010499,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.7/infinit-1.1.7-linux-x64.tar.gz"
+            },
+            {
+              "name": "infinit-1.1.7-Setup.exe",
+              "size": 42726275,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.7/infinit-1.1.7-Setup.exe"
+            },
+            {
+              "name": "infinit-1.1.7-x86_64.AppImage",
+              "size": 55257592,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.7/infinit-1.1.7-x86_64.AppImage"
+            },
+            {
+              "name": "infinit-windows-portable.zip",
+              "size": 60943249,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.7/infinit-windows-portable.zip"
+            },
+            {
+              "name": "infinit_1.1.7-1_amd64.deb",
+              "size": 50480110,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.7/infinit_1.1.7-1_amd64.deb"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 776,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.7/SHA256SUMS"
+            }
+          ]
+        },
+        {
+          "id": "484760327",
+          "tag": "v1.1.6",
+          "name": "infinit 1.1.6",
+          "publishedAt": "2026-12-16T12:24:26Z",
+          "url": "https://github.com/amirx011/infinit/releases/tag/v1.1.6",
+          "isPrerelease": false,
+          "body": "**Study library:** `site-v1.2.0` from the private `infinit-study` repository.\nSHA-256: `2d9e6366d9895c90c9b6a46c1bc48bf37280f5526391d6db5a9c5bd180f94e77` (2656806 bytes)\n\n\n**Full Changelog**: https://github.com/amirx011/infinit/compare/v1.1.5...v1.1.6",
+          "assets": [
+            {
+              "name": "infinit-lab-1.1.6-1.x86_64.rpm",
+              "size": 55790100,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.6/infinit-lab-1.1.6-1.x86_64.rpm"
+            },
+            {
+              "name": "infinit-lab-1.1.6-android-arm64-v8a.apk",
+              "size": 54726240,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.6/infinit-lab-1.1.6-android-arm64-v8a.apk"
+            },
+            {
+              "name": "infinit-lab-1.1.6-android-x86_64.apk",
+              "size": 57913922,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.6/infinit-lab-1.1.6-android-x86_64.apk"
+            },
+            {
+              "name": "infinit-lab-1.1.6-android.apk",
+              "size": 85865777,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.6/infinit-lab-1.1.6-android.apk"
+            },
+            {
+              "name": "infinit-lab-1.1.6-linux-x64.tar.gz",
+              "size": 55982683,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.6/infinit-lab-1.1.6-linux-x64.tar.gz"
+            },
+            {
+              "name": "infinit-lab-1.1.6-x86_64.AppImage",
+              "size": 53426680,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.6/infinit-lab-1.1.6-x86_64.AppImage"
+            },
+            {
+              "name": "infinit-lab_1.1.6-1_amd64.deb",
+              "size": 48841288,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.6/infinit-lab_1.1.6-1_amd64.deb"
+            },
+            {
+              "name": "InfinitLab-1.1.6-Setup.exe",
+              "size": 41193393,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.6/InfinitLab-1.1.6-Setup.exe"
+            },
+            {
+              "name": "InfinitLab-windows-portable.zip",
+              "size": 58458280,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.6/InfinitLab-windows-portable.zip"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 807,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.6/SHA256SUMS"
+            }
+          ]
+        },
+        {
+          "id": "480911323",
+          "tag": "v1.1.4",
+          "name": "infinit 1.1.4",
+          "publishedAt": "2026-12-13T23:31:12Z",
+          "url": "https://github.com/amirx011/infinit/releases/tag/v1.1.4",
+          "isPrerelease": false,
+          "body": "**Study library:** `site-v1.1.0` from the private `infinit-study` repository.\nSHA-256: `26bb36ced298957bbba019f848a7ff6cb8959dc02334ee19bce148a2d7ae6158` (1878850 bytes)\n\n\n**Full Changelog**: https://github.com/amirx011/infinit/compare/v1.1.3...v1.1.4",
+          "assets": [
+            {
+              "name": "infinit-lab-1.1.4-1.x86_64.rpm",
+              "size": 54455856,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.4/infinit-lab-1.1.4-1.x86_64.rpm"
+            },
+            {
+              "name": "infinit-lab-1.1.4-android-arm64-v8a.apk",
+              "size": 53773422,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.4/infinit-lab-1.1.4-android-arm64-v8a.apk"
+            },
+            {
+              "name": "infinit-lab-1.1.4-android-armeabi-v7a.apk",
+              "size": 51994343,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.4/infinit-lab-1.1.4-android-armeabi-v7a.apk"
+            },
+            {
+              "name": "infinit-lab-1.1.4-android-x86_64.apk",
+              "size": 56921475,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.4/infinit-lab-1.1.4-android-x86_64.apk"
+            },
+            {
+              "name": "infinit-lab-1.1.4-android.apk",
+              "size": 109426160,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.4/infinit-lab-1.1.4-android.apk"
+            },
+            {
+              "name": "infinit-lab-1.1.4-linux-x64.tar.gz",
+              "size": 54635353,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.4/infinit-lab-1.1.4-linux-x64.tar.gz"
+            },
+            {
+              "name": "infinit-lab-1.1.4-x86_64.AppImage",
+              "size": 52226552,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.4/infinit-lab-1.1.4-x86_64.AppImage"
+            },
+            {
+              "name": "infinit-lab_1.1.4-1_amd64.deb",
+              "size": 47867712,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.4/infinit-lab_1.1.4-1_amd64.deb"
+            },
+            {
+              "name": "InfinitLab-1.1.4-Setup.exe",
+              "size": 40680179,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.4/InfinitLab-1.1.4-Setup.exe"
+            },
+            {
+              "name": "InfinitLab-windows-portable.zip",
+              "size": 57625515,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.4/InfinitLab-windows-portable.zip"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 917,
+              "downloadUrl": "https://github.com/amirx011/infinit/releases/download/v1.1.4/SHA256SUMS"
+            }
+          ]
+        }
+      ]
+    },
+    "darky": {
+      "latestTag": "v0.4.3",
+      "releases": [
+        {
+          "id": "492809903",
+          "tag": "v0.4.3",
+          "name": "Darky 0.4.3",
+          "publishedAt": "2026-12-22T12:32:32Z",
+          "url": "https://github.com/amirx011/Darky/releases/tag/v0.4.3",
+          "isPrerelease": false,
+          "body": "# Darky 0.4.3 — legacy-only startup banner and interactive install\n\nDarky 0.4.3 is a native Linux terminal emulator written in Rust with a custom\n`wgpu`/`glyphon` renderer and a full VT emulator. This release moves the\nFastfetch startup banner out of the app into the legacy installer and makes\nthe installer's colour picker always available interactively.\n\n## Highlights\n\n- Removed the built-in startup banner from the Darky app: no `showBanner` /\n  `show_banner` option, no Settings toggle and no automatic `fastfetch`\n  injection into new tabs. Existing keys are ignored and dropped from the\n  rendered config.\n- Kept the startup banner in `darky-legacy` as an explicit opt-in: the\n  installer asks before wiring the shell-rc line (or accepts\n  `--startup-banner` / `--no-startup-banner`), and `darky-theme banner\n  on|off|status` toggles it later. It still renders Darky's bat logo from\n  `~/.config/fastfetch/bat.txt`.\n- Interactive installs now always prompt for the colour family and surface\n  preset even when `--theme` / `--preset` are passed; the flag values become\n  the defaults, so Enter keeps them and typing another choice switches theme.\n  Non-interactive installs keep using the flags directly.\n- Left `config-startup.jsonc` untouched during app theme sync while the\n  legacy retheme and uninstall flows keep managing it.\n- Added regression tests for the interactive picker, banner opt-in flags and\n  `darky-theme banner` toggling.\n\n## Release assets\n\n- `x86_64` and `aarch64` builds for Debian `.deb`, Fedora/RHEL/openSUSE\n  `.rpm`, Arch `.pkg.tar.zst`, Alpine `.apk`, Void `.xbps`, Gentoo `.gpkg.tar`,\n  Solus `.eopkg`, Nix `.nar`, AppImage and portable tarball\n- `SHA256SUMS` for every asset\n\n## Requirements\n\n- A Wayland or X11 desktop session with Vulkan or OpenGL/EGL (Mesa llvmpipe\n  works for software compositing)\n- A monospace font (JetBrains Mono or the system monospace family)\n\n**Full Changelog**: https://github.com/amirx011/Darky/compare/v0.4.2...v0.4.3",
+          "assets": [
+            {
+              "name": "darky-0.4.3-1-1-aarch64.eopkg",
+              "size": 4128120,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.4.3/darky-0.4.3-1-1-aarch64.eopkg"
+            },
+            {
+              "name": "darky-0.4.3-1-1-x86_64.eopkg",
+              "size": 4696797,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.4.3/darky-0.4.3-1-1-x86_64.eopkg"
+            },
+            {
+              "name": "darky-0.4.3-1-aarch64.gpkg.tar",
+              "size": 4833280,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.4.3/darky-0.4.3-1-aarch64.gpkg.tar"
+            },
+            {
+              "name": "darky-0.4.3-1-aarch64.pkg.tar.zst",
+              "size": 6020817,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.4.3/darky-0.4.3-1-aarch64.pkg.tar.zst"
+            },
+            {
+              "name": "darky-0.4.3-1-x86_64.gpkg.tar",
+              "size": 5089280,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.4.3/darky-0.4.3-1-x86_64.gpkg.tar"
+            },
+            {
+              "name": "darky-0.4.3-1-x86_64.pkg.tar.zst",
+              "size": 6333818,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.4.3/darky-0.4.3-1-x86_64.pkg.tar.zst"
+            },
+            {
+              "name": "darky-0.4.3-1.aarch64.rpm",
+              "size": 6121216,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.4.3/darky-0.4.3-1.aarch64.rpm"
+            },
+            {
+              "name": "darky-0.4.3-1.x86_64.rpm",
+              "size": 6497449,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.4.3/darky-0.4.3-1.x86_64.rpm"
+            },
+            {
+              "name": "darky-0.4.3-aarch64-linux.nar",
+              "size": 14328608,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.4.3/darky-0.4.3-aarch64-linux.nar"
+            },
+            {
+              "name": "Darky-0.4.3-aarch64.AppImage",
+              "size": 6502920,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.4.3/Darky-0.4.3-aarch64.AppImage"
+            },
+            {
+              "name": "darky-0.4.3-linux-aarch64.tar.gz",
+              "size": 6110217,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.4.3/darky-0.4.3-linux-aarch64.tar.gz"
+            },
+            {
+              "name": "darky-0.4.3-linux-x86_64.tar.gz",
+              "size": 6507810,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.4.3/darky-0.4.3-linux-x86_64.tar.gz"
+            },
+            {
+              "name": "darky-0.4.3-r0.aarch64.apk",
+              "size": 6112664,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.4.3/darky-0.4.3-r0.aarch64.apk"
+            },
+            {
+              "name": "darky-0.4.3-r0.x86_64.apk",
+              "size": 6488786,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.4.3/darky-0.4.3-r0.x86_64.apk"
+            },
+            {
+              "name": "darky-0.4.3-x86_64-linux.nar",
+              "size": 15883360,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.4.3/darky-0.4.3-x86_64-linux.nar"
+            },
+            {
+              "name": "Darky-0.4.3-x86_64.AppImage",
+              "size": 6887928,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.4.3/Darky-0.4.3-x86_64.AppImage"
+            },
+            {
+              "name": "darky-0.4.3_1.aarch64.xbps",
+              "size": 4806262,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.4.3/darky-0.4.3_1.aarch64.xbps"
+            },
+            {
+              "name": "darky-0.4.3_1.x86_64.xbps",
+              "size": 5078287,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.4.3/darky-0.4.3_1.x86_64.xbps"
+            },
+            {
+              "name": "darky_0.4.3_amd64.deb",
+              "size": 4694024,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.4.3/darky_0.4.3_amd64.deb"
+            },
+            {
+              "name": "darky_0.4.3_arm64.deb",
+              "size": 4130196,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.4.3/darky_0.4.3_arm64.deb"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 1889,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.4.3/SHA256SUMS"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

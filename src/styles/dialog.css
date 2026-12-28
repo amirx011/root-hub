@@ -1,0 +1,470 @@
+/* ------------------------------------------------------------------ */
+/* Download dialog                                                     */
+/* ------------------------------------------------------------------ */
+body.has-modal {
+  overflow: hidden;
+}
+
+.download-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(calc(100% - 32px), 680px);
+  max-width: none;
+  max-height: min(88dvh, 840px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 26px;
+  background: transparent;
+  color: var(--text);
+}
+
+.download-dialog[open] {
+  display: block;
+  animation: dialogIn 0.42s var(--ease-out) both;
+}
+
+.download-dialog::backdrop {
+  background: rgba(3, 5, 4, 0.74);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: backdropIn 0.35s ease both;
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.download-dialog__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: min(88dvh, 840px);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse 60% 40% at 0% 0%, rgba(200, 242, 78, 0.06), transparent 70%),
+    #0d110e;
+  box-shadow:
+    0 50px 120px -30px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.download-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 26px 18px;
+  border-block-end: 1px solid var(--line);
+}
+
+.download-dialog__identity {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+}
+
+.download-dialog__icon {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.9);
+}
+
+.download-dialog__kicker {
+  margin-block-end: 3px;
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+html[lang='fa'] .download-dialog__kicker {
+  font-family: var(--font-fa);
+  font-size: 11px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.download-dialog__title {
+  font-size: clamp(1.35rem, 3vw, 1.65rem);
+  font-weight: 660;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+html[lang='fa'] .download-dialog__title {
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.download-dialog__meta {
+  margin-block-start: 4px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.download-dialog__close {
+  flex: none;
+  width: 38px;
+  height: 38px;
+}
+
+.download-dialog__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 26px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.download-dialog__empty {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* Asset groups ------------------------------------------------------- */
+.asset-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.asset-group__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.asset-group__head h3,
+.asset-group__summary-title {
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+html[lang='fa'] .asset-group__head h3,
+html[lang='fa'] .asset-group__summary-title {
+  font-family: var(--font-fa);
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.asset-group__head > span,
+.asset-group__summary-meta {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+html[lang='fa'] .asset-group__head > span,
+html[lang='fa'] .asset-group__summary-meta {
+  font-family: var(--font-fa);
+  font-size: 11px;
+}
+
+.asset-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.asset-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.022);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    translate 0.3s var(--ease-out);
+}
+
+.asset-row:hover {
+  translate: 0 -1px;
+  border-color: rgba(200, 242, 78, 0.4);
+  background: rgba(200, 242, 78, 0.055);
+}
+
+.asset-row__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  height: 28px;
+  padding-inline: 7px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.asset-row:hover .asset-row__badge {
+  background: var(--lime);
+  color: var(--lime-ink);
+}
+
+.asset-row__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.asset-row__title {
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 580;
+  line-height: 1.35;
+}
+
+.asset-row__hint {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.73rem;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.asset-row__file {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+}
+
+.asset-row__size {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+html[lang='fa'] .asset-row__size {
+  font-family: var(--font-fa);
+  font-size: 0.78rem;
+}
+
+.asset-row__icon {
+  flex: none;
+  color: var(--faint);
+  transition:
+    color 0.2s ease,
+    translate 0.3s var(--ease-out);
+}
+
+.asset-row:hover .asset-row__icon {
+  color: var(--lime);
+  translate: 0 2px;
+}
+
+/* Collapsible "more packages" ---------------------------------------- */
+.asset-group--collapsible {
+  gap: 0;
+}
+
+.asset-group__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  cursor: pointer;
+  list-style: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.asset-group__summary::-webkit-details-marker {
+  display: none;
+}
+
+.asset-group__summary:hover {
+  border-color: rgba(200, 242, 78, 0.4);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.asset-group__summary-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.asset-group__chevron {
+  flex: none;
+  transition: rotate 0.3s var(--ease-out);
+}
+
+.asset-group--collapsible[open] .asset-group__chevron {
+  rotate: 180deg;
+}
+
+.asset-group__content {
+  margin-block-start: 9px;
+  animation: groupOpen 0.35s var(--ease-out) both;
+}
+
+@keyframes groupOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Footer ------------------------------------------------------------- */
+.download-dialog__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 15px 26px;
+  border-block-start: 1px solid var(--line);
+  background: rgba(5, 7, 6, 0.45);
+}
+
+.download-dialog__foot p {
+  flex: 1 1 250px;
+  color: var(--faint);
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+/* ------------------------------------------------------------------ */
+/* Dialog responsive                                                   */
+/* ------------------------------------------------------------------ */
+@media (max-width: 640px) {
+  .download-dialog {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-height: 90dvh;
+    margin: 0;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .download-dialog[open] {
+    animation-name: sheetIn;
+  }
+
+  .download-dialog__panel {
+    max-height: 90dvh;
+    border-inline: 0;
+    border-block-end: 0;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .download-dialog__head {
+    padding: 20px 18px 14px;
+  }
+
+  .download-dialog__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+
+  .download-dialog__identity {
+    gap: 12px;
+  }
+
+  .download-dialog__body {
+    padding: 16px 18px 20px;
+    gap: 18px;
+  }
+
+  .download-dialog__foot {
+    padding: 13px 18px calc(13px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .asset-row {
+    gap: 10px;
+    padding: 10px 11px;
+  }
+
+  .asset-row__badge {
+    min-width: 48px;
+  }
+}
+
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 420px) {
+  .asset-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .asset-row__icon {
+    display: none;
+  }
+
+  .asset-row__size {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
