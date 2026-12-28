@@ -56,11 +56,14 @@
   color: var(--text-soft);
   font-size: 0.92rem;
   line-height: 1.4;
-  transition: color 0.2s ease;
+  transition:
+    color 0.2s ease,
+    translate 0.3s var(--ease-out);
 }
 
 .site-footer__cols a:hover {
   color: var(--lime);
+  translate: 2px 0;
 }
 
 .site-footer__cols a svg {

@@ -124,22 +124,110 @@ function parseReleaseBody(body = '') {
   };
 }
 
-function assetSummary(productId, assets = []) {
+function fnv1a(text = '') {
+  let hash = 2166136261;
+  for (let i = 0; i < text.length; i += 1) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+function pickVariant(seed, options) {
+  return options[fnv1a(seed) % options.length];
+}
+
+function joinList(items) {
+  if (items.length <= 1) return items[0] ?? '';
+  return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+}
+
+function assetTitles(productId, assets = []) {
   const titles = [];
   for (const asset of assets) {
     const info = describeAsset(productId, asset);
     if (info && !titles.includes(info.title)) titles.push(info.title);
   }
-  if (!titles.length) return 'A new release is available on GitHub.';
-  if (titles.length <= 4) {
-    const list =
-      titles.length === 1
-        ? titles[0]
-        : `${titles.slice(0, -1).join(', ')} and ${titles[titles.length - 1]}`;
-    return `Includes ${list}.`;
+  return titles;
+}
+
+function assetSummary(productId, assets = [], seed = '') {
+  const titles = assetTitles(productId, assets);
+  if (!titles.length) {
+    return pickVariant(seed, [
+      'No files are attached yet; the source and full notes live on GitHub.',
+      'Tagged on GitHub with files still to come.',
+      'Published without downloadable files for now.',
+      'The release is live on GitHub; assets have not been attached yet.',
+      'Notes are up on GitHub, with no attached files at this point.',
+    ]);
   }
-  const remaining = titles.length - 3;
-  return `Includes ${titles.slice(0, 3).join(', ')} and ${remaining} more file${remaining === 1 ? '' : 's'}.`;
+
+  const list =
+    titles.length <= 4
+      ? joinList(titles)
+      : `${titles.slice(0, 3).join(', ')} and ${titles.length - 3} more file${
+          titles.length - 3 === 1 ? '' : 's'
+        }`;
+
+  return pickVariant(seed, [
+    `Includes ${list}.`,
+    `Ships with ${list}.`,
+    `Bundles ${list}.`,
+    `Comes with ${list}.`,
+    `Packs ${list}.`,
+  ]);
+}
+
+function studySummary(studyVersion, productId, assets, seed) {
+  const groups = new Set(
+    assets.map((asset) => describeAsset(productId, asset)?.group).filter(Boolean),
+  );
+  const platforms = joinList(
+    [
+      ['linux', 'Linux'],
+      ['windows', 'Windows'],
+      ['android', 'Android'],
+    ]
+      .filter(([group]) => groups.has(group))
+      .map(([, name]) => name),
+  );
+
+  if (!platforms) return `Built around Study Library ${studyVersion}.`;
+
+  return pickVariant(seed, [
+    `Pairs Study Library ${studyVersion} with packages for ${platforms}.`,
+    `Ships with Study Library ${studyVersion}, ready for ${platforms}.`,
+    `Study Library ${studyVersion} arrives for ${platforms}, installers included.`,
+    `Carries Study Library ${studyVersion} across ${platforms}.`,
+    `Built on Study Library ${studyVersion} with downloads for ${platforms}.`,
+  ]);
+}
+
+function androidSummary(assets, seed) {
+  const names = assets.map((asset) => asset.name);
+  const arm64 = names.some((name) => /arm64-v8a\.apk$/i.test(name));
+  const x86 = names.some((name) => /x86_64\.apk$/i.test(name));
+  const sums = names.some((name) => /SHA256SUMS/i.test(name));
+  if (!arm64 || !x86) return null;
+
+  const options = sums
+    ? [
+        'Two APKs cover phones and emulators — arm64-v8a and x86_64 — with SHA-256 checksums alongside.',
+        'Packs arm64-v8a and x86_64 builds for devices and emulators, checksums included.',
+        'Install on arm64 hardware or an x86_64 emulator, then verify against the attached checksums.',
+        'Arm64-v8a and x86_64 packages arrive together, covered by one SHA-256 manifest.',
+        'Choose the arm64-v8a APK for a device or x86_64 for an emulator; checksums are attached for both.',
+      ]
+    : [
+        'Two APKs cover phones and emulators: arm64-v8a and x86_64.',
+        'Packs arm64-v8a and x86_64 builds for devices and emulators.',
+        'Install on arm64 hardware or an x86_64 emulator.',
+        'Arm64-v8a and x86_64 packages arrive together.',
+        'Choose the arm64-v8a APK for a device or x86_64 for an emulator.',
+      ];
+
+  return pickVariant(seed, options);
 }
 
 /**
@@ -149,13 +237,12 @@ function assetSummary(productId, assets = []) {
  */
 export function describeRelease(release, productId) {
   const body = release.body || '';
+  const assets = release.assets || [];
+  const seed = `${productId}:${release.tag}`;
   const study = body.match(/Study library:\*\*\s*`([^`]+)`/i);
 
   if (study && productId === 'infinit') {
-    return {
-      summary: `Refreshes the hosted Study Library to ${study[1]} across Linux, Windows and Android builds.`,
-      highlights: [],
-    };
+    return { summary: studySummary(study[1], productId, assets, seed), highlights: [] };
   }
 
   const { intro, highlights } = parseReleaseBody(body);
@@ -163,9 +250,14 @@ export function describeRelease(release, productId) {
     return { summary: truncate(intro, 220), highlights };
   }
 
+  if (productId === 'darky-android') {
+    const summary = androidSummary(assets, seed);
+    if (summary) return { summary, highlights };
+  }
+
   return {
-    summary: assetSummary(productId, release.assets),
-    highlights: [],
+    summary: assetSummary(productId, assets, seed),
+    highlights,
   };
 }
 

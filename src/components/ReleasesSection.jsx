@@ -10,6 +10,7 @@ import {
   formatNumber,
   prettyVersion,
 } from '../lib/releases.js';
+import { trackSpotlight } from '../lib/spotlight.js';
 import { ArrowDown, ArrowUpRight, Check, Download, Refresh } from './Icons.jsx';
 import { Reveal } from './Reveal.jsx';
 
@@ -29,6 +30,7 @@ function ReleaseCard({ release, index, isLatest, isNew, onDownload }) {
       className={`release-card${index === 0 ? ' release-card--lead' : ''}`}
       delay={Math.min(index, 4) * 55}
       style={{ '--accent': product.accent }}
+      onPointerMove={trackSpotlight}
     >
       <div className="release-card__date" aria-hidden="true">
         <span className="release-card__day">{parts.day}</span>
@@ -215,7 +217,7 @@ export function ReleasesSection({ data, onDownload }) {
           ))}
         </Reveal>
 
-        <div className="release-list">
+        <div className="release-list" key={filter}>
           {visibleReleases.map((release, index) => {
             const isLatest = latestTags[release.productId] === release.tag;
             const isNew = !isLatest && daysSince(release.publishedAt, now) <= NEW_WINDOW_DAYS;

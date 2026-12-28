@@ -42,12 +42,35 @@
 }
 
 .feed-status__dot {
+  position: relative;
   flex: none;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: var(--lime);
   box-shadow: 0 0 0 3px rgba(200, 242, 78, 0.16);
+}
+
+.feed-status[data-status='live'] .feed-status__dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 1px solid var(--lime);
+  border-radius: 50%;
+  opacity: 0;
+  animation: statusPulse 3.2s ease-out infinite;
+}
+
+@keyframes statusPulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.5;
+  }
+  70%,
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
 }
 
 .feed-status[data-status='checking'] .feed-status__dot {
@@ -71,6 +94,14 @@
 .feed-refresh {
   width: 36px;
   height: 36px;
+}
+
+.feed-refresh svg {
+  transition: scale 0.2s var(--ease-out);
+}
+
+.feed-refresh:active svg {
+  scale: 0.86;
 }
 
 .feed-refresh .is-spinning {
@@ -116,13 +147,18 @@
     color 0.2s ease,
     border-color 0.2s ease,
     background-color 0.2s ease,
-    translate 0.3s var(--ease-out);
+    translate 0.3s var(--ease-out),
+    scale 0.2s var(--ease-out);
 }
 
 .filter-chip:hover {
   translate: 0 -1px;
   border-color: var(--line-strong);
   color: var(--text);
+}
+
+.filter-chip:active {
+  scale: 0.96;
 }
 
 .filter-chip__count {
@@ -145,6 +181,19 @@
   border-color: var(--lime);
   background: var(--lime);
   color: var(--lime-ink);
+  animation: chipPop 0.38s var(--ease-spring);
+}
+
+@keyframes chipPop {
+  0% {
+    scale: 0.94;
+  }
+  60% {
+    scale: 1.035;
+  }
+  100% {
+    scale: 1;
+  }
 }
 
 .filter-chip.is-active .filter-chip__count {
@@ -173,12 +222,44 @@
     var(--surface);
   box-shadow: 0 22px 50px -42px rgba(0, 0, 0, 0.9);
   transition:
+    translate 0.4s var(--ease-out),
     border-color 0.3s ease,
     background-color 0.3s ease;
 }
 
+.release-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    color-mix(in srgb, var(--accent) 10%, transparent),
+    transparent 68%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.release-card > * {
+  position: relative;
+  z-index: 1;
+}
+
 .release-card:hover {
   border-color: color-mix(in srgb, var(--accent) 28%, var(--line-strong));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .release-card:hover {
+    translate: 0 -2px;
+  }
+
+  .release-card:hover::after {
+    opacity: 1;
+  }
 }
 
 .release-card--lead {
@@ -420,6 +501,12 @@
   .release-card__time {
     margin-inline-start: 0;
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-chip.is-active {
+    animation: none;
   }
 }
 

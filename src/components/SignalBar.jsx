@@ -1,5 +1,7 @@
 import { Fragment } from 'react';
 import { useI18n } from '../i18n/index.jsx';
+import { PRODUCT_BY_ID } from '../data/products.js';
+import { prettyVersion } from '../lib/releases.js';
 import { ArrowDown } from './Icons.jsx';
 
 export function SignalBar({ releases }) {
@@ -24,7 +26,10 @@ export function SignalBar({ releases }) {
                   </span>
                 )}
                 <a className="signal-bar__item" href="#releases">
-                  {t('signal.released', { name: release.name })}
+                  {t('signal.released', {
+                    name: PRODUCT_BY_ID[release.productId]?.name ?? release.name,
+                    version: prettyVersion(release.tag),
+                  })}
                 </a>
               </Fragment>
             ))

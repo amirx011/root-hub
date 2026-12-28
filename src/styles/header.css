@@ -137,6 +137,24 @@ a.signal-bar__item:hover {
   background: rgba(7, 9, 8, 0.92);
 }
 
+.scroll-progress {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  z-index: 2;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(200, 242, 78, 0.25), var(--lime) 40%, #8fa8ff);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.site-header.is-scrolled .scroll-progress {
+  opacity: 0.9;
+}
+
 .site-header__inner {
   display: flex;
   align-items: center;
@@ -216,6 +234,18 @@ a.signal-bar__item:hover {
   margin-inline: auto;
   border-radius: 50%;
   background: var(--lime);
+  animation: navDotIn 0.38s var(--ease-spring) both;
+}
+
+@keyframes navDotIn {
+  from {
+    scale: 0;
+    opacity: 0;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
 }
 
 .site-header__actions {

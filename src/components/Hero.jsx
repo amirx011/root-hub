@@ -18,6 +18,15 @@ const GRAPH_EDGES = [
   'M25 49.5 40 49.5 32 56.5 25 49.5',
 ];
 
+const GRAPH_FLOW = [
+  'M18.5 22 26.5 34 40 34 46 22.5',
+  'M18.5 22 13 45.5',
+  'M46 22.5 51 45.5',
+  'M18.5 22 25 49.5',
+  'M46 22.5 40 49.5',
+  'M25 49.5 40 49.5 32 56.5',
+];
+
 const GRAPH_FACES = [
   'M32 12.5 18.5 22 46 22.5Z',
   'M18.5 22 26.5 34 40 34 46 22.5Z',
@@ -118,14 +127,42 @@ function EmblemArt() {
           ))}
         </g>
 
+        <g
+          className="emblem__flow"
+          fill="none"
+          stroke="#d8ff6a"
+          strokeWidth="0.34"
+          strokeLinecap="round"
+          strokeDasharray="0.7 8.5"
+          opacity="0.9"
+        >
+          {GRAPH_FLOW.map((d) => (
+            <path key={d} d={d} />
+          ))}
+        </g>
+
         <g fill="#c8f24e" opacity="0.16">
-          {GRAPH_NODES.filter((node) => !node.blue).map((node) => (
-            <circle key={`h-${node.x}-${node.y}`} cx={node.x} cy={node.y} r={node.halo} />
+          {GRAPH_NODES.filter((node) => !node.blue).map((node, index) => (
+            <circle
+              key={`h-${node.x}-${node.y}`}
+              className="emblem__halo"
+              style={{ '--pulse-delay': `${index * 0.85}s` }}
+              cx={node.x}
+              cy={node.y}
+              r={node.halo}
+            />
           ))}
         </g>
         <g fill="#8fa8ff" opacity="0.2">
-          {GRAPH_NODES.filter((node) => node.blue).map((node) => (
-            <circle key={`hb-${node.x}-${node.y}`} cx={node.x} cy={node.y} r={node.halo + 0.1} />
+          {GRAPH_NODES.filter((node) => node.blue).map((node, index) => (
+            <circle
+              key={`hb-${node.x}-${node.y}`}
+              className="emblem__halo"
+              style={{ '--pulse-delay': `${1.4 + index * 1.15}s` }}
+              cx={node.x}
+              cy={node.y}
+              r={node.halo + 0.1}
+            />
           ))}
         </g>
 
@@ -143,14 +180,56 @@ function EmblemArt() {
 
       {/* Ambient particles */}
       <g fill="#c8f24e">
-        <circle cx="86" cy="128" r="2" opacity="0.5" />
-        <circle cx="438" cy="96" r="1.6" opacity="0.45" />
-        <circle cx="454" cy="400" r="2" opacity="0.4" />
-        <circle cx="70" cy="360" r="1.5" opacity="0.35" />
+        <circle
+          className="emblem__mote"
+          style={{ '--mote-delay': '0s' }}
+          cx="86"
+          cy="128"
+          r="2"
+          opacity="0.5"
+        />
+        <circle
+          className="emblem__mote"
+          style={{ '--mote-delay': '1.7s' }}
+          cx="438"
+          cy="96"
+          r="1.6"
+          opacity="0.45"
+        />
+        <circle
+          className="emblem__mote"
+          style={{ '--mote-delay': '3.1s' }}
+          cx="454"
+          cy="400"
+          r="2"
+          opacity="0.4"
+        />
+        <circle
+          className="emblem__mote"
+          style={{ '--mote-delay': '4.4s' }}
+          cx="70"
+          cy="360"
+          r="1.5"
+          opacity="0.35"
+        />
       </g>
       <g fill="#8fa8ff">
-        <circle cx="112" cy="470" r="1.8" opacity="0.55" />
-        <circle cx="430" cy="470" r="1.4" opacity="0.5" />
+        <circle
+          className="emblem__mote"
+          style={{ '--mote-delay': '2.3s' }}
+          cx="112"
+          cy="470"
+          r="1.8"
+          opacity="0.55"
+        />
+        <circle
+          className="emblem__mote"
+          style={{ '--mote-delay': '5.2s' }}
+          cx="430"
+          cy="470"
+          r="1.4"
+          opacity="0.5"
+        />
       </g>
     </svg>
   );

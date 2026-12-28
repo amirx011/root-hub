@@ -1,6 +1,6 @@
 # Root Store
 
-**Software with roots.** The home of apps by [@amirx011](https://github.com/amirx011) — direct downloads, release notes and zero telemetry.
+**Software with roots.** Handmade apps by [@amirx011](https://github.com/amirx011) — direct downloads, honest release notes and source you can read.
 
 - **Live site:** https://amirx011.github.io/Root-Store/
 - **Apps:** [Darky for Android](https://github.com/amirx011/Darky-Android) · [infinit](https://github.com/amirx011/infinit) · [Darky for Linux](https://github.com/amirx011/Darky) · [Pixie PLM](https://github.com/amirx011/pixie-plm)

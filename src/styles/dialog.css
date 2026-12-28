@@ -148,6 +148,41 @@ body.has-modal {
   min-width: 0;
 }
 
+.download-dialog[open] .asset-group {
+  animation: assetIn 0.45s var(--ease-out) both;
+}
+
+.download-dialog[open] .asset-group:nth-child(1) {
+  animation-delay: 0.06s;
+}
+
+.download-dialog[open] .asset-group:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.download-dialog[open] .asset-group:nth-child(3) {
+  animation-delay: 0.14s;
+}
+
+.download-dialog[open] .asset-group:nth-child(4) {
+  animation-delay: 0.18s;
+}
+
+.download-dialog[open] .asset-group:nth-child(5) {
+  animation-delay: 0.22s;
+}
+
+@keyframes assetIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .asset-group__head {
   display: flex;
   align-items: baseline;

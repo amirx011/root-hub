@@ -2,6 +2,7 @@ import { useI18n } from '../i18n/index.jsx';
 import { PRODUCTS } from '../data/products.js';
 import { assetUrl, repoUrl } from '../lib/asset.js';
 import { formatDate, latestForProduct, prettyVersion } from '../lib/releases.js';
+import { trackSpotlight } from '../lib/spotlight.js';
 import { ArrowRight, ArrowUpRight, Download, Github } from './Icons.jsx';
 import { Reveal } from './Reveal.jsx';
 
@@ -71,6 +72,7 @@ function ProductCard({ product, index, feed, onDownload }) {
       className={`app-card app-card--${product.span} tone-${product.tone}`}
       delay={(index % 2) * 90}
       style={{ '--accent': product.accent }}
+      onPointerMove={trackSpotlight}
     >
       <div className={`app-card__media${showPixieClass}`}>
         <ProductMedia product={product} />
