@@ -160,7 +160,10 @@ async function fetchReleases(product) {
       },
     });
     if (publicResponse.ok) {
-      etag = publicResponse.headers.get('etag');
+      // Store the bare validator: GitHub flips between strong and weak forms
+      // depending on response compression, and either matches in
+      // If-None-Match (weak comparison), so normalizing avoids feed churn.
+      etag = publicResponse.headers.get('etag')?.replace(/^W\//, '') ?? null;
       await publicResponse.arrayBuffer();
     }
   } catch {
@@ -261,7 +264,7 @@ async function main() {
       // Keep the previous validator if the public ETag probe was rate-limited,
       // so a transient probe failure doesn't churn the committed feed.
       if (!fetched.etag && existing?.products?.[product.id]?.etag) {
-        fetched.etag = existing.products[product.id].etag;
+        fetched.etag = existing.products[product.id].etag.replace(/^W\//, '');
       }
       products[product.id] = fetched;
       const count = fetched.releases.length;
