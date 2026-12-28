@@ -9,7 +9,7 @@ import { flattenReleases, normalizeApiRelease } from '../lib/releases.js';
  * Releases API using conditional requests (ETag), and re-checks periodically
  * while the page stays open. A 304 response costs no API rate-limit budget.
  */
-const STORAGE_KEY = 'root-store:github:releases:v2';
+const STORAGE_KEY = 'root-store:github:releases:v3';
 const TRACKED_PRODUCTS = PRODUCTS.filter((product) => product.releaseLimit > 0);
 const POLL_INTERVAL_MS = 2 * 60 * 1000;
 const MIN_RECHECK_MS = 30 * 1000;

@@ -21,7 +21,7 @@ export const PRODUCTS = [
     tone: 'indigo',
     featured: true,
     span: 'wide',
-    releaseLimit: 6,
+    releaseLimit: 1,
     category: 'Symbolic mathematics',
     tagline: 'Exact answers. Every step.',
     description:
@@ -44,7 +44,7 @@ export const PRODUCTS = [
     tone: 'blue',
     featured: true,
     span: 'narrow',
-    releaseLimit: 6,
+    releaseLimit: 1,
     category: 'Linux environment',
     tagline: 'Debian on Android, without the caveats.',
     description:
@@ -67,7 +67,7 @@ export const PRODUCTS = [
     tone: 'slate',
     featured: false,
     span: 'full',
-    releaseLimit: 6,
+    releaseLimit: 1,
     category: 'Terminal emulator',
     tagline: 'A Linux terminal with nothing in the way.',
     description:

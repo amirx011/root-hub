@@ -1,23 +1,18 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useI18n } from '../i18n/index.jsx';
-import { GITHUB_PROFILE, PRODUCTS, PRODUCT_BY_ID } from '../data/products.js';
+import { GITHUB_PROFILE, PRODUCT_BY_ID } from '../data/products.js';
 import {
   dateParts,
-  daysSince,
   describeRelease,
   formatDate,
-  formatNumber,
   prettyVersion,
 } from '../lib/releases.js';
 import { trackSpotlight } from '../lib/spotlight.js';
-import { ArrowDown, ArrowUpRight, Check, Download, Refresh } from './Icons.jsx';
+import { ArrowUpRight, Check, Download, Refresh } from './Icons.jsx';
 import { AppIcon } from './ProductArt.jsx';
 import { Reveal } from './Reveal.jsx';
 
-const PAGE_SIZE = 6;
-const NEW_WINDOW_DAYS = 21;
-
-function ReleaseCard({ release, index, isLatest, isNew, onDownload }) {
+function ReleaseCard({ release, index, onDownload }) {
   const { t } = useI18n();
   const product = PRODUCT_BY_ID[release.productId];
   const parts = dateParts(release.publishedAt);
@@ -52,8 +47,7 @@ function ReleaseCard({ release, index, isLatest, isNew, onDownload }) {
           </div>
 
           <div className="release-card__tags">
-            {isLatest && <span className="tag tag--latest">{t('releases.latest')}</span>}
-            {isNew && <span className="tag tag--new">{t('releases.new')}</span>}
+            <span className="tag tag--latest">{t('releases.latest')}</span>
             {release.isPrerelease && <span className="tag tag--muted">{t('releases.prerelease')}</span>}
           </div>
         </div>
@@ -105,50 +99,23 @@ function ReleaseCard({ release, index, isLatest, isNew, onDownload }) {
 export function ReleasesSection({ data, onDownload }) {
   const { feed, releases, status, lastChecked, isChecking, refresh } = data;
   const { t } = useI18n();
-  const [filter, setFilter] = useState('all');
-  const [visible, setVisible] = useState(PAGE_SIZE);
 
-  const counts = useMemo(() => {
-    const tally = {};
-    releases.forEach((release) => {
-      tally[release.productId] = (tally[release.productId] ?? 0) + 1;
+  // Announcements only ever show one release per app: its current release.
+  const latestReleases = useMemo(() => {
+    const seen = new Set();
+    return releases.filter((release) => {
+      if (seen.has(release.productId)) return false;
+      seen.add(release.productId);
+      return true;
     });
-    return tally;
   }, [releases]);
 
-  const filterProducts = PRODUCTS.filter((product) => counts[product.id] > 0);
-
-  useEffect(() => {
-    if (filter !== 'all' && !counts[filter]) setFilter('all');
-  }, [counts, filter]);
-
-  const filtered = useMemo(
-    () => (filter === 'all' ? releases : releases.filter((release) => release.productId === filter)),
-    [filter, releases],
-  );
-
-  const latestTags = useMemo(() => {
-    const tags = {};
-    Object.entries(feed.products ?? {}).forEach(([productId, entry]) => {
-      tags[productId] = entry.releases?.[0]?.tag ?? null;
-    });
-    return tags;
-  }, [feed]);
-
-  const now = useMemo(() => Date.now(), []);
-  const visibleReleases = filtered.slice(0, visible);
-  const remaining = filtered.length - visibleReleases.length;
   const statusText =
     status === 'checking'
       ? t('releases.statusChecking')
       : status === 'offline'
         ? t('releases.statusOffline')
         : t('releases.statusLive');
-
-  const selectFilter = (next) => {
-    setFilter(next);
-    setVisible(PAGE_SIZE);
-  };
 
   return (
     <section className="section releases" id="releases" aria-labelledby="releases-title">
@@ -190,73 +157,29 @@ export function ReleasesSection({ data, onDownload }) {
           </div>
         </Reveal>
 
-        <Reveal className="release-filters" delay={70} role="group" aria-label={t('releases.filterLabel')}>
-          <button
-            type="button"
-            className={`filter-chip${filter === 'all' ? ' is-active' : ''}`}
-            aria-pressed={filter === 'all'}
-            onClick={() => selectFilter('all')}
-          >
-            {t('releases.all')}
-            <span className="filter-chip__count">{formatNumber(releases.length)}</span>
-          </button>
-
-          {filterProducts.map((product) => (
-            <button
-              key={product.id}
-              type="button"
-              className={`filter-chip${filter === product.id ? ' is-active' : ''}`}
-              aria-pressed={filter === product.id}
-              onClick={() => selectFilter(product.id)}
-            >
-              {product.filterLabel}
-              <span className="filter-chip__count">{formatNumber(counts[product.id])}</span>
-            </button>
+        <div className="release-list">
+          {latestReleases.map((release, index) => (
+            <ReleaseCard
+              key={`${release.productId}-${release.id}`}
+              release={release}
+              index={index}
+              onDownload={onDownload}
+            />
           ))}
-        </Reveal>
-
-        <div className="release-list" key={filter}>
-          {visibleReleases.map((release, index) => {
-            const isLatest = latestTags[release.productId] === release.tag;
-            const isNew = !isLatest && daysSince(release.publishedAt, now) <= NEW_WINDOW_DAYS;
-            return (
-              <ReleaseCard
-                key={`${release.productId}-${release.id}`}
-                release={release}
-                index={index}
-                isLatest={isLatest}
-                isNew={isNew}
-                onDownload={onDownload}
-              />
-            );
-          })}
         </div>
 
-        {remaining > 0 ? (
-          <div className="release-more">
-            <button
-              type="button"
-              className="btn btn--ghost"
-              onClick={() => setVisible((count) => count + PAGE_SIZE)}
-            >
-              {t('releases.showMore', { count: formatNumber(Math.min(remaining, PAGE_SIZE)) })}
-              <ArrowDown size={17} />
-            </button>
-          </div>
-        ) : (
-          <div className="release-end">
-            <p>{filtered.length ? t('releases.caughtUp') : t('releases.empty')}</p>
-            <a
-              className="text-link"
-              href={`${GITHUB_PROFILE}?tab=repositories`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t('releases.watch')}
-              <ArrowUpRight size={15} />
-            </a>
-          </div>
-        )}
+        <div className="release-end">
+          <p>{latestReleases.length ? t('releases.caughtUp') : t('releases.empty')}</p>
+          <a
+            className="text-link"
+            href={`${GITHUB_PROFILE}?tab=repositories`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t('releases.watch')}
+            <ArrowUpRight size={15} />
+          </a>
+        </div>
       </div>
     </section>
   );

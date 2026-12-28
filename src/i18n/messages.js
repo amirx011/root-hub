@@ -69,7 +69,7 @@ export const messages = {
   releases: {
     index: '02 / Release radar',
     title: 'Fresh off the wire.',
-    lead: 'Every entry comes straight from GitHub as the page opens, sorted newest first. Refresh the list whenever you like, narrow it to one app, or page through the archive.',
+    lead: 'One announcement per app: the latest release pulled live from GitHub as the page opens, with its notes, files and date. Refresh whenever you like — older builds stay on GitHub.',
     filterLabel: 'Filter releases by app',
     all: 'All',
     latest: 'Latest',
@@ -78,7 +78,7 @@ export const messages = {
     download: 'Download',
     notes: 'Release notes',
     showMore: 'Show {count} more',
-    caughtUp: 'You’re all caught up.',
+    caughtUp: 'You’re looking at the latest release of each app.',
     watch: 'Repositories on GitHub',
     statusChecking: 'Checking GitHub…',
     statusLive: 'Live from GitHub',

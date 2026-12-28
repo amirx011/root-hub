@@ -8,7 +8,7 @@
 ## What's inside
 
 - **App catalogue** — flagship cards for Darky for Android and infinit, with a full-width showcase for Darky for Linux.
-- **Release radar** — every release pulled from GitHub Releases, with a filter per app, search-free browsing, and download dialogs that group assets by platform (Android APKs, Linux/Windows builds, checksums and SBOMs).
+- **Release radar** — the latest release of each app pulled from GitHub Releases, announced one per app with download dialogs that group assets by platform (Android APKs, Linux/Windows builds, checksums and SBOMs).
 - **Download dialog** — an accessible native `<dialog>` with direct GitHub asset links, file sizes and recommended Linux packages first for Darky for Linux.
 - **English-only interface** — clean left-to-right layout with no language switcher.
 - **No backend** — a static Vite + React build deployed to GitHub Pages.
