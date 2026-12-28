@@ -45,7 +45,7 @@ Requires Node 22+.
 Link to the downloads section from any README:
 
 ```markdown
-[![Root Store: download apps](https://img.shields.io/badge/Root%20Store-download%20apps-c8f24e?style=flat&labelColor=0b0d0c)](https://amirx011.github.io/Root-Store/#apps)
+[![Download on Root Store](https://amirx011.github.io/Root-Store/badge.svg)](https://amirx011.github.io/Root-Store/#apps)
 ```
 
 ## Stack
