@@ -14,7 +14,7 @@
  *   GITHUB_TOKEN=$(gh auth token) node scripts/sync-releases.mjs
  */
 import { createHash } from 'node:crypto';
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, unlink } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -189,14 +189,33 @@ async function syncMedia(manifest) {
       const response = await fetch(`${RAW}/${OWNER}/${spec.repo}/HEAD/${spec.path}`, {
         headers: { 'User-Agent': 'root-store-media-sync' },
       });
+
+      // A deleted source image should remove the mirror so the site falls back
+      // to the app logo instead of showing stale artwork forever.
+      if (response.status === 404 || response.status === 410) {
+        if (await exists(target)) {
+          await unlink(target);
+          console.log(`  media ${spec.out.padEnd(28)} removed  (source deleted)`);
+        } else {
+          console.log(`  media ${spec.out.padEnd(28)} absent   (source deleted)`);
+        }
+        continue;
+      }
+
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const source = Buffer.from(await response.arrayBuffer());
       const hash = await sha256(source);
       const record = previous[spec.out];
 
-      if (record?.sha256 === hash && (await exists(target))) {
+      if (record?.sha256 === hash) {
         next[spec.out] = { repo: spec.repo, path: spec.path, sha256: hash };
-        console.log(`  media ${spec.out.padEnd(28)} unchanged`);
+        if (await exists(target)) {
+          console.log(`  media ${spec.out.padEnd(28)} unchanged`);
+        } else {
+          // Deleting a mirrored file in this repo is intentional: keep it
+          // removed (and let the logo fallback show) until its source changes.
+          console.log(`  media ${spec.out.padEnd(28)} removed locally — logo fallback active`);
+        }
         continue;
       }
 

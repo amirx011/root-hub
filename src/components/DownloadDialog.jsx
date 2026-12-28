@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useI18n } from '../i18n/index.jsx';
 import { PRODUCT_BY_ID } from '../data/products.js';
-import { assetUrl } from '../lib/asset.js';
 import {
   buildAssetGroups,
   formatDate,
@@ -10,6 +9,7 @@ import {
   prettyVersion,
 } from '../lib/releases.js';
 import { ArrowUpRight, ChevronDown, Close, Download } from './Icons.jsx';
+import { AppIcon } from './ProductArt.jsx';
 
 function DownloadDialogPanel({ product, release, onClose }) {
   const { t } = useI18n();
@@ -64,12 +64,12 @@ function DownloadDialogPanel({ product, release, onClose }) {
       <div className="download-dialog__panel">
         <header className="download-dialog__head">
           <div className="download-dialog__identity">
-            <img
+            <AppIcon
+              product={product}
               className="download-dialog__icon"
-              src={assetUrl(product.icon)}
-              alt=""
-              width="58"
-              height="58"
+              width={58}
+              height={58}
+              loading="eager"
             />
             <div>
               <p className="download-dialog__kicker">{t('download.kicker')}</p>

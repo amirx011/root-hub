@@ -323,7 +323,8 @@
   min-width: 0;
 }
 
-.release-card__app img {
+.release-card__app img,
+.release-card__app .release-card__icon {
   flex: none;
   width: 28px;
   height: 28px;

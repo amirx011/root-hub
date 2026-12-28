@@ -170,6 +170,56 @@
   background: linear-gradient(180deg, rgba(7, 9, 8, 0) 58%, rgba(13, 17, 14, 0.72) 100%);
 }
 
+/* Missing product artwork: the app logo stands in on a branded backdrop. */
+.app-card__media-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 58% 68% at 50% 46%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 72%),
+    linear-gradient(145deg, #0c120e 0%, #070a08 100%);
+}
+
+.app-card__media-fallback::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 9%, transparent) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 18%, transparent 78%);
+  mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 18%, transparent 78%);
+  pointer-events: none;
+}
+
+.app-card__media-fallback-logo,
+.app-card__media-fallback-mark {
+  position: relative;
+  z-index: 1;
+  width: clamp(54px, 22%, 96px);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.app-card__media-fallback-logo {
+  object-fit: contain;
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--line));
+  border-radius: 26%;
+  box-shadow:
+    0 24px 48px -22px rgba(0, 0, 0, 0.95),
+    0 0 58px -16px color-mix(in srgb, var(--accent) 52%, transparent);
+}
+
+.app-card__media-fallback-mark {
+  color: var(--accent);
+  max-width: none;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.65));
+}
+
 /* Body --------------------------------------------------------------- */
 .app-card__body {
   display: flex;

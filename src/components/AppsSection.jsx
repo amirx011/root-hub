@@ -1,22 +1,11 @@
 import { useI18n } from '../i18n/index.jsx';
 import { PRODUCTS } from '../data/products.js';
-import { assetUrl, repoUrl } from '../lib/asset.js';
+import { repoUrl } from '../lib/asset.js';
 import { formatDate, latestForProduct, prettyVersion } from '../lib/releases.js';
 import { trackSpotlight } from '../lib/spotlight.js';
 import { ArrowUpRight, Download, Github } from './Icons.jsx';
+import { AppIcon, ProductMedia } from './ProductArt.jsx';
 import { Reveal } from './Reveal.jsx';
-
-function ProductMedia({ product }) {
-  return (
-    <img
-      className="app-card__image"
-      src={assetUrl(product.media)}
-      alt={product.mediaAlt}
-      loading="lazy"
-      decoding="async"
-    />
-  );
-}
 
 function ProductCard({ product, index, feed, onDownload }) {
   const { t } = useI18n();
@@ -38,15 +27,7 @@ function ProductCard({ product, index, feed, onDownload }) {
 
       <div className="app-card__body">
         <div className="app-card__head">
-          <img
-            className="app-card__icon"
-            src={assetUrl(product.icon)}
-            alt=""
-            width="56"
-            height="56"
-            loading="lazy"
-            decoding="async"
-          />
+          <AppIcon product={product} className="app-card__icon" width={56} height={56} />
           <div className="app-card__heading">
             <p className="app-card__category">{product.category}</p>
             <h3 className="app-card__name">{product.name}</h3>

@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../i18n/index.jsx';
 import { GITHUB_PROFILE, PRODUCTS, PRODUCT_BY_ID } from '../data/products.js';
-import { assetUrl } from '../lib/asset.js';
 import {
   dateParts,
   daysSince,
@@ -12,6 +11,7 @@ import {
 } from '../lib/releases.js';
 import { trackSpotlight } from '../lib/spotlight.js';
 import { ArrowDown, ArrowUpRight, Check, Download, Refresh } from './Icons.jsx';
+import { AppIcon } from './ProductArt.jsx';
 import { Reveal } from './Reveal.jsx';
 
 const PAGE_SIZE = 6;
@@ -41,13 +41,11 @@ function ReleaseCard({ release, index, isLatest, isNew, onDownload }) {
       <div className="release-card__main">
         <div className="release-card__top">
           <div className="release-card__app">
-            <img
-              src={assetUrl(product.icon)}
-              alt=""
-              width="30"
-              height="30"
-              loading="lazy"
-              decoding="async"
+            <AppIcon
+              product={product}
+              className="release-card__icon"
+              width={30}
+              height={30}
             />
             <span className="release-card__app-name">{product.name}</span>
             <span className="release-card__version">{version}</span>
