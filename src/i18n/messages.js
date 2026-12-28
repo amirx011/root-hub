@@ -30,7 +30,7 @@ export const messages = {
     titleBefore: 'Software',
     titleMiddle: 'with',
     titleAccent: 'roots.',
-    lead: 'Root Store is the home of apps I design and build — a Linux terminal that fits in your pocket, an exact math workbench, and desktop tools that run offline, on your terms.',
+    lead: 'Root Store is where I publish the apps I design and build — a full Linux terminal for Android, a symbolic mathematics studio for every screen, and desktop tools that run offline, entirely on your terms.',
     primary: 'Explore apps',
     secondary: 'Latest releases',
     stats: [
@@ -46,12 +46,12 @@ export const messages = {
   },
   marquee: {
     items: [
-      'Offline-first',
-      'Open source',
-      'No telemetry',
+      'Made to live offline',
+      'Open source, through and through',
+      'Quietly private',
       'Linux · Android · Windows',
-      'Direct from GitHub',
-      'Synced live with GitHub',
+      'Straight from GitHub',
+      'Always in step with every release',
     ],
   },
   apps: {

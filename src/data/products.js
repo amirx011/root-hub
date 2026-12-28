@@ -22,11 +22,11 @@ export const PRODUCTS = [
     featured: true,
     span: 'wide',
     releaseLimit: 6,
-    category: 'Math workbench',
+    category: 'Symbolic mathematics',
     tagline: 'Exact answers. Every step.',
     description:
-      'An offline workbench for differential equations, calculus and linear algebra. Symbolic solutions, steps, graphs and an on-device formula scanner on Linux, Windows and Android.',
-    features: ['Exact C++17 engine', 'Scanner runs on-device', 'Six languages'],
+      'A symbolic studio for differential equations, calculus and linear algebra — every result arrives with its full derivation, a live graph and an exactness check, while the camera scanner reads handwritten formulas entirely on your device.',
+    features: ['Exact C++17 engine', 'Step-by-step derivations', 'On-device scanner'],
     platforms: ['Linux', 'Windows', 'Android'],
     requirements: 'Linux x64 · Windows 64-bit · Android 7.0+',
     license: 'Apache-2.0',
@@ -48,7 +48,7 @@ export const PRODUCTS = [
     category: 'Terminal · Linux environment',
     tagline: 'A full Linux environment, built for Android.',
     description:
-      'A native Rust terminal with Debian 13 (trixie) bundled. No root, no PC: tabs, split panes, SSH/SFTP, BiDi text and real apt packages in your pocket.',
+      'A native Rust terminal with Debian 13 (trixie) bundled inside. No root, no PC: tabs, split panes, SSH/SFTP, BiDi text and real apt packages on your Android device.',
     features: ['Debian 13 · proot', 'Native Rust + wgpu', 'No root required'],
     platforms: ['Android'],
     requirements: 'Android 8.0+ · arm64-v8a / x86_64',
