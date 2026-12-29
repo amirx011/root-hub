@@ -255,6 +255,91 @@ a.signal-bar__item:hover {
   gap: 8px;
 }
 
+.header-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding-inline: 12px 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 520;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    translate 0.3s var(--ease-out),
+    scale 0.2s var(--ease-out),
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.header-search:hover {
+  translate: 0 -1px;
+  border-color: var(--line-strong);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+}
+
+.header-search:active {
+  translate: 0 0;
+  scale: 0.97;
+}
+
+.header-search svg {
+  flex: none;
+  color: var(--text-soft);
+}
+
+.header-search__kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 5px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+}
+
+.header__bell {
+  position: relative;
+}
+
+.header__bell.has-unread {
+  border-color: color-mix(in srgb, var(--lime) 44%, var(--line));
+  background: var(--lime-wash);
+  color: var(--lime);
+}
+
+.header__badge {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-end: -4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding-inline: 4px;
+  border: 2px solid var(--bg);
+  border-radius: var(--pill);
+  background: var(--lime);
+  color: var(--lime-ink);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .menu-toggle {
   display: none;
 }
@@ -343,7 +428,25 @@ a.signal-bar__item:hover {
   }
 }
 
+@media (max-width: 1080px) {
+  .header-search__kbd {
+    display: none;
+  }
+}
+
 @media (max-width: 640px) {
+  .header-search {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .header-search__label {
+    display: none;
+  }
+
   .signal-bar {
     font-size: 10.5px;
   }

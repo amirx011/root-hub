@@ -67,61 +67,107 @@ function truncate(text, max = 210) {
   return `${cut.slice(0, lastSpace > 60 ? lastSpace : max).trim()}…`;
 }
 
+function parseSectionItems(lines) {
+  const items = [];
+  let paragraph = [];
+  let bullet = null;
+
+  const flushParagraph = () => {
+    if (!paragraph.length) return;
+    const text = stripInline(paragraph.join(' '));
+    if (text) items.push({ type: 'text', text });
+    paragraph = [];
+  };
+
+  const flushBullet = () => {
+    if (bullet === null) return;
+    const text = stripInline(bullet);
+    if (text) items.push({ type: 'bullet', text });
+    bullet = null;
+  };
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    const match = line.match(/^\s*[-*+]\s+(.*)$/);
+
+    if (match) {
+      flushParagraph();
+      flushBullet();
+      bullet = match[1];
+      continue;
+    }
+
+    if (!trimmed) {
+      if (bullet !== null) flushBullet();
+      else flushParagraph();
+      continue;
+    }
+
+    if (bullet !== null && /^\s{2,}/.test(line)) {
+      bullet += ` ${trimmed}`;
+      continue;
+    }
+
+    flushBullet();
+    paragraph.push(trimmed);
+  }
+
+  flushParagraph();
+  flushBullet();
+  return items;
+}
+
 function parseReleaseBody(body = '') {
   const lines = String(body)
     .replace(/\r\n/g, '\n')
     .split('\n')
     .filter((line) => !/^\s*(?:\*\*)?Full Changelog(?:\*\*)?/i.test(line));
 
-  let section = 'intro';
-  let seenSection = false;
-  const introLines = [];
-  const highlightLines = [];
+  const rawSections = [];
+  let current = { title: null, lines: [] };
 
   for (const line of lines) {
     const heading = line.match(/^(#{1,6})\s+(.*)$/);
     if (heading) {
       if (heading[1].length === 1) continue;
-      seenSection = true;
-      section = /highlight/i.test(heading[2]) ? 'highlights' : 'other';
+      rawSections.push(current);
+      current = { title: stripInline(heading[2]), lines: [] };
       continue;
     }
     const trimmed = line.trim();
     if (/^<!--.*-->$/.test(trimmed)) continue;
-    if (section === 'intro' && !seenSection) introLines.push(line);
-    else if (section === 'highlights') highlightLines.push(line);
+    current.lines.push(line);
   }
+  rawSections.push(current);
 
-  // First non-empty paragraph before the first section heading.
-  let summaryLines = [];
-  for (const line of introLines) {
-    if (line.trim()) {
-      summaryLines.push(line.trim());
-    } else if (summaryLines.length) {
-      break;
-    }
-  }
-  const intro = stripInline(summaryLines.join(' '));
+  let intro = '';
+  const sections = [];
 
-  // Bullet list from "## Highlights" (wrapped lines are merged).
-  const bullets = [];
-  for (const line of highlightLines) {
-    const bullet = line.match(/^\s*[-*+]\s+(.*)$/);
-    if (bullet) {
-      bullets.push(bullet[1]);
-    } else if (line.trim() && bullets.length && /^\s{2,}/.test(line)) {
-      bullets[bullets.length - 1] += ` ${line.trim()}`;
+  for (const raw of rawSections) {
+    const items = parseSectionItems(raw.lines);
+    if (!items.length) continue;
+
+    if (!raw.title) {
+      const firstText = items.find((item) => item.type === 'text');
+      if (firstText && !intro) intro = firstText.text;
+      const rest = firstText ? items.filter((item) => item !== firstText) : items;
+      if (rest.length) sections.push({ title: null, items: rest });
+    } else {
+      sections.push({ title: raw.title, items });
     }
   }
 
-  return {
-    intro,
-    highlights: bullets
-      .map((item) => stripInline(item))
-      .filter((item) => item.length >= 4)
-      .slice(0, 3)
-      .map((item) => truncate(item, 120)),
-  };
+  const highlightSection = sections.find((section) => /highlight/i.test(section.title ?? ''));
+  const highlights = highlightSection
+    ? highlightSection.items
+        .filter((item) => item.type === 'bullet')
+        .map((item) => item.text)
+        .filter((item) => item.length >= 4)
+        .slice(0, 3)
+        .map((item) => truncate(item, 120))
+    : [];
+
+  return { intro, highlights, sections };
 }
 
 function fnv1a(text = '') {
@@ -233,6 +279,34 @@ export function describeRelease(release, productId) {
     summary: assetSummary(productId, assets, seed),
     highlights,
   };
+}
+
+/**
+ * Full change list for a release, parsed from the same GitHub body that the
+ * release cards use. Used by the notification drawer so the notes written on
+ * GitHub stay the single source of truth.
+ */
+export function releaseChanges(release, productId) {
+  const { sections, intro } = parseReleaseBody(release.body || '');
+  const { summary, highlights } = describeRelease(release, productId);
+  return {
+    summary,
+    highlights,
+    sections,
+    hasNotes: Boolean(intro || sections.length),
+  };
+}
+
+export function releaseKey(release) {
+  return `${release.productId}:${release.tag}`;
+}
+
+export function latestByProduct(releases = []) {
+  const map = new Map();
+  releases.forEach((release) => {
+    if (!map.has(release.productId)) map.set(release.productId, release);
+  });
+  return map;
 }
 
 /* ------------------------------------------------------------------ */

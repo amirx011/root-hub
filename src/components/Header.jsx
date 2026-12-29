@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n/index.jsx';
 import { GITHUB_PROFILE } from '../data/products.js';
 import { formatNumber } from '../lib/releases.js';
-import { Close, Github, Menu, RootMark } from './Icons.jsx';
+import { Bell, Close, Github, Menu, RootMark, Search } from './Icons.jsx';
 
 const SECTIONS = [
   { id: 'apps', href: '#apps', key: 'nav.apps' },
@@ -10,7 +10,7 @@ const SECTIONS = [
   { id: 'about', href: '#about', key: 'nav.about' },
 ];
 
-export function Header() {
+export function Header({ unreadCount = 0, onOpenSearch, onOpenNotifications }) {
   const { t } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -80,6 +80,17 @@ export function Header() {
   }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
+  const openSearch = () => {
+    closeMenu();
+    onOpenSearch?.();
+  };
+  const openNotifications = () => {
+    closeMenu();
+    onOpenNotifications?.();
+  };
+  const notificationLabel = unreadCount
+    ? t('notifications.openAriaCount', { count: formatNumber(unreadCount) })
+    : t('notifications.openAria');
 
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}${menuOpen ? ' is-menu-open' : ''}`}>
@@ -106,6 +117,35 @@ export function Header() {
         </nav>
 
         <div className="site-header__actions">
+          <button
+            type="button"
+            className="header-search"
+            onClick={openSearch}
+            aria-label={t('nav.search')}
+            title={t('nav.search')}
+          >
+            <Search size={16} />
+            <span className="header-search__label">{t('search.title')}</span>
+            <kbd className="header-search__kbd" aria-hidden="true">
+              /
+            </kbd>
+          </button>
+
+          <button
+            type="button"
+            className={`icon-button header__bell${unreadCount ? ' has-unread' : ''}`}
+            onClick={openNotifications}
+            aria-label={notificationLabel}
+            title={notificationLabel}
+          >
+            <Bell size={18} />
+            {unreadCount > 0 && (
+              <span className="header__badge" aria-hidden="true">
+                {unreadCount > 99 ? '99+' : formatNumber(unreadCount)}
+              </span>
+            )}
+          </button>
+
           <a
             className="icon-button header__github"
             href={GITHUB_PROFILE}

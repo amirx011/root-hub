@@ -122,6 +122,24 @@ export function Menu({ size = 20, className }) {
   );
 }
 
+export function Search({ size = 17, className }) {
+  return (
+    <Svg size={size} className={className}>
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="m16 16 4.5 4.5" />
+    </Svg>
+  );
+}
+
+export function Bell({ size = 18, className }) {
+  return (
+    <Svg size={size} className={className}>
+      <path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5Z" />
+      <path d="M10 20a2.2 2.2 0 0 0 4 0" />
+    </Svg>
+  );
+}
+
 export function ChevronDown({ size = 16, className }) {
   return (
     <Svg size={size} className={className}>

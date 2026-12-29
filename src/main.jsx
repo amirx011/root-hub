@@ -6,6 +6,8 @@ import './styles/header.css';
 import './styles/hero.css';
 import './styles/apps.css';
 import './styles/releases.css';
+import './styles/search.css';
+import './styles/notifications.css';
 import './styles/dialog.css';
 import './styles/about.css';
 import './styles/footer.css';
