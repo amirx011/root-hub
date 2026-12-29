@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-28T22:45:27.108Z",
+  "syncedAt": "2026-12-29T07:48:45.284Z",
   "source": "github-releases-api",
   "products": {
     "infinit": {
-      "etag": "\"b10e66de48ec9e788655be15a84b576c9721a05125f5288848171bf4da355391\"",
+      "etag": "\"0660c97c7a94e71d5c8bbb1e03276c075f4714f5526851f8c63ea7f093aa2f5c\"",
       "latestTag": "v1.2",
       "releases": [
         {
@@ -84,155 +84,140 @@
         }
       ]
     },
-    "darky-android": {
-      "etag": "\"302e3e47d49a0de234adcd1b584c659691aaa6904688f3e7c1cef2a0b47567f8\"",
-      "latestTag": "v1.0.0",
+    "darky": {
+      "etag": "\"c554f819f5833626f77ec340eb8e265e6ff922c38a67bb32fd098fc4590b011d\"",
+      "latestTag": "v0.5.1",
       "releases": [
         {
-          "id": "499882350",
-          "tag": "v1.0.0",
-          "name": "Darky Android 1.0.0",
-          "publishedAt": "2026-12-27T18:41:59Z",
-          "url": "https://github.com/amirx011/Darky-Android/releases/tag/v1.0.0",
+          "id": "502018604",
+          "tag": "v0.5.1",
+          "name": "Darky 0.5.1",
+          "publishedAt": "2026-12-29T07:29:09Z",
+          "url": "https://github.com/amirx011/Darky/releases/tag/v0.5.1",
           "isPrerelease": false,
-          "body": "**Full Changelog**: https://github.com/amirx011/Darky-Android/compare/v0.5.0...v1.0.0",
+          "body": "# Darky 0.5.1 — security hardening and package cleanup\n\nDarky 0.5.1 is a native Linux terminal emulator written in Rust with a custom\n`wgpu`/`glyphon` renderer and a full VT emulator. This release hardens the\nterminal, configuration and legacy installers, tightens the supply chain and\ndrops the Void Linux (`xbps`) and Solus (`eopkg`) package targets.\n\n## Highlights\n\n- Hardened terminal and inline-graphics parsing with bounded OSC/DCS/APC\n  payloads, opt-in OSC 52 clipboard writes, filtered OSC 8 links and new\n  escape-sequence, reflow, algorithmic and fuzz regression suites.\n- Hardened PTY lifecycle and search/scrollback limits, preserved config\n  compatibility with atomic unknown-key-safe writes, and tightened the legacy\n  installer's archive verification and log redaction.\n- Updated compatible dependencies (`png 0.18`, `resvg 0.51`, `pollster 1.0`,\n  `base64 0.23`, `libc`) and adapted SVG/png handling; `wgpu`/`naga` remain on\n  `30` for `glyphon 0.12` compatibility.\n- Added CodeQL, Scorecard, Dependabot, dependency-review, `cargo audit`/`cargo\n  deny` supply-chain checks, pinned GitHub Actions, a deterministic CycloneDX\n  SBOM, build provenance attestations and ELF hardening verification.\n- Removed Void Linux `xbps` and Solus `eopkg` packaging, installer dispatch,\n  CI container coverage, test fixtures and documentation references. Release\n  builds now ship eight package formats for `x86_64` and `aarch64`.\n\n## Release assets\n\n- `x86_64` and `aarch64` builds for Debian `.deb`, Fedora/RHEL/openSUSE\n  `.rpm`, Arch `.pkg.tar.zst`, Alpine `.apk`, Gentoo `.gpkg.tar`, Nix `.nar`,\n  AppImage and portable tarball\n- `SHA256SUMS` for every asset and a CycloneDX `sbom-rust.cdx.json`\n\n## Requirements\n\n- A Wayland or X11 desktop session with Vulkan or OpenGL/EGL (Mesa llvmpipe\n  works for software compositing)\n- A monospace font (JetBrains Mono or the system monospace family)\n## Verification\n\nVerify a downloaded release asset with GitHub CLI:\n\n```sh\ngh attestation verify <asset> --repo \"$GITHUB_REPOSITORY\"\n```\n\nVerify checksums with `sha256sum -c SHA256SUMS`.\n\n## What's Changed\n* build(deps): bump compatible cargo dependencies (hold wgpu/naga for glyphon) by @dependabot[bot] in https://github.com/amirx011/Darky/pull/1\n* build(deps): bump fuzz cargo dependencies (compatible set) by @dependabot[bot] in https://github.com/amirx011/Darky/pull/2\n* build(deps): bump the github-actions group with 10 updates by @dependabot[bot] in https://github.com/amirx011/Darky/pull/3\n\n## New Contributors\n* @dependabot[bot] made their first contribution in https://github.com/amirx011/Darky/pull/1\n\n**Full Changelog**: https://github.com/amirx011/Darky/compare/v0.5.0...v0.5.1",
           "assets": [
             {
-              "name": "darky-android-1.0.0-arm64-v8a.apk",
-              "size": 87119472,
-              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v1.0.0/darky-android-1.0.0-arm64-v8a.apk"
+              "name": "darky-0.5.1-1-aarch64.gpkg.tar",
+              "size": 4823040,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.1/darky-0.5.1-1-aarch64.gpkg.tar"
             },
             {
-              "name": "darky-android-1.0.0-x86_64.apk",
-              "size": 89810529,
-              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v1.0.0/darky-android-1.0.0-x86_64.apk"
+              "name": "darky-0.5.1-1-aarch64.pkg.tar.zst",
+              "size": 6006620,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.1/darky-0.5.1-1-aarch64.pkg.tar.zst"
+            },
+            {
+              "name": "darky-0.5.1-1-x86_64.gpkg.tar",
+              "size": 5089280,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.1/darky-0.5.1-1-x86_64.gpkg.tar"
+            },
+            {
+              "name": "darky-0.5.1-1-x86_64.pkg.tar.zst",
+              "size": 6349929,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.1/darky-0.5.1-1-x86_64.pkg.tar.zst"
+            },
+            {
+              "name": "darky-0.5.1-1.aarch64.rpm",
+              "size": 6102900,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.1/darky-0.5.1-1.aarch64.rpm"
+            },
+            {
+              "name": "darky-0.5.1-1.x86_64.rpm",
+              "size": 6474216,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.1/darky-0.5.1-1.x86_64.rpm"
+            },
+            {
+              "name": "darky-0.5.1-aarch64-linux.nar",
+              "size": 14000728,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.1/darky-0.5.1-aarch64-linux.nar"
+            },
+            {
+              "name": "Darky-0.5.1-aarch64.AppImage",
+              "size": 6498824,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.1/Darky-0.5.1-aarch64.AppImage"
+            },
+            {
+              "name": "darky-0.5.1-linux-aarch64.tar.gz",
+              "size": 6091219,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.1/darky-0.5.1-linux-aarch64.tar.gz"
+            },
+            {
+              "name": "darky-0.5.1-linux-x86_64.tar.gz",
+              "size": 6485598,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.1/darky-0.5.1-linux-x86_64.tar.gz"
+            },
+            {
+              "name": "darky-0.5.1-r0.aarch64.apk",
+              "size": 6094355,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.1/darky-0.5.1-r0.aarch64.apk"
+            },
+            {
+              "name": "darky-0.5.1-r0.x86_64.apk",
+              "size": 6465369,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.1/darky-0.5.1-r0.x86_64.apk"
+            },
+            {
+              "name": "darky-0.5.1-x86_64-linux.nar",
+              "size": 15613376,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.1/darky-0.5.1-x86_64-linux.nar"
+            },
+            {
+              "name": "Darky-0.5.1-x86_64.AppImage",
+              "size": 6863352,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.1/Darky-0.5.1-x86_64.AppImage"
+            },
+            {
+              "name": "darky_0.5.1_amd64.deb",
+              "size": 4697216,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.1/darky_0.5.1_amd64.deb"
+            },
+            {
+              "name": "darky_0.5.1_arm64.deb",
+              "size": 4124316,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.1/darky_0.5.1_arm64.deb"
+            },
+            {
+              "name": "sbom-rust.cdx.json",
+              "size": 228350,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.1/sbom-rust.cdx.json"
             },
             {
               "name": "SHA256SUMS",
-              "size": 197,
-              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v1.0.0/SHA256SUMS"
+              "size": 1598,
+              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.1/SHA256SUMS"
             }
           ]
         }
       ]
     },
-    "darky": {
-      "etag": "\"5fedce4f5d7eac32cf799dce1ffe6ea71fc273cf7721863ef2f97be2b5f0c03d\"",
-      "latestTag": "v0.5.0",
+    "darky-android": {
+      "etag": "\"0cbfd90e4707e540bb10d6f39832e7d4e37e1f52e076c1740c342cd9a8b4eaa8\"",
+      "latestTag": "v1.0.1",
       "releases": [
         {
-          "id": "501525547",
-          "tag": "v0.5.0",
-          "name": "Darky 0.5.0",
-          "publishedAt": "2026-12-28T21:55:40Z",
-          "url": "https://github.com/amirx011/Darky/releases/tag/v0.5.0",
+          "id": "502009819",
+          "tag": "v1.0.1",
+          "name": "Darky Android 1.0.1",
+          "publishedAt": "2026-12-29T07:20:28Z",
+          "url": "https://github.com/amirx011/Darky-Android/releases/tag/v1.0.1",
           "isPrerelease": false,
-          "body": "# Darky 0.5.0 — terminal, renderer and installer hardening\n\nDarky 0.5.0 is a native Linux terminal emulator written in Rust with a custom\n`wgpu`/`glyphon` renderer and a full VT emulator. This release focuses on\nterminal and renderer correctness, security hardening, RTL/UI polish and\nreliable packaging.\n\n## Highlights\n\n- Fixed quad border anti-aliasing and premultiplied/post-multiplied alpha\n  compositing, and added headless WGSL shader validation tests with `naga`.\n- Corrected VT behaviour across inline graphics, scrollback trimming on\n  resize, cursor margins, mouse-mode isolation, malformed SGR colours,\n  Kitty disambiguate-only `Shift+Space`, and `CSI 3 J` tab selection clearing.\n- Hardened the emulator against hostile escape sequences with bounded\n  OSC/DCS/APC payloads, rejected OSC 52 clipboard reads, opt-in clipboard\n  writes and filtered OSC 8 links. Added security regression suites and\n  fuzz targets for the terminal, inline graphics and config parser.\n- Improved RTL and Persian UI behaviour: same-style RTL phrases stay together\n  without merging tabular gaps, tabs search and paste dialogs mirror correctly,\n  the active tab stays visible, and `Ctrl`/`Alt` use physical keys on\n  non-Latin layouts.\n- Fixed UI layering and layout: tooltips and toasts render on the top overlay\n  layer, background hover is suppressed under modals, dropdowns clamp and\n  scroll inside small viewports, the command palette reserves footer space,\n  IME preedit and underline cursor placement are corrected, and Aurorae\n  sprite windows no longer get a duplicate fallback hover circle.\n- Hardened the legacy installer: Starship archives are verified for checksum,\n  exact regular-file entry and rejection of traversal/symlinks before\n  extraction; user account names and Tilix profile UUIDs are omitted from\n  installer logs; light-theme sync writes an explicit mode to `config.json`\n  and `darky.conf` while preserving unknown keys; NixOS shell guidance uses a\n  username placeholder.\n- Improved process and config reliability: PTY process groups are terminated\n  and reaped with exit-status waiting, config writes remain atomic with\n  unknown-key preservation, and KDE/portal light-preference detection\n  short-circuits correctly.\n- Expanded CI and QA with CodeQL `security-and-quality` analysis, a\n  formatting/Clippy/workspace-test fast gate, `cargo audit` and `cargo deny`\n  supply-chain checks, a nightly Miri/ASan/TSan workflow, shell integration\n  suites, headless UI regression tests and fuzzing targets.\n- Fixed release automation so `scripts/bump-version.sh` also updates the\n  `darky-legacy` dev dependency, keeping manifests, lockfile and packaging\n  metadata in sync for 0.5.0.\n\n## Release assets\n\n- `x86_64` and `aarch64` builds for Debian `.deb`, Fedora/RHEL/openSUSE\n  `.rpm`, Arch `.pkg.tar.zst`, Alpine `.apk`, Void `.xbps`, Gentoo `.gpkg.tar`,\n  Solus `.eopkg`, Nix `.nar`, AppImage and portable tarball\n- `SHA256SUMS` for every asset\n\n## Requirements\n\n- A Wayland or X11 desktop session with Vulkan or OpenGL/EGL (Mesa llvmpipe\n  works for software compositing)\n- A monospace font (JetBrains Mono or the system monospace family)\n\n**Full Changelog**: https://github.com/amirx011/Darky/compare/v0.4.3...v0.5.0",
+          "body": "## What's Changed\n* security: complete roadmap hardening and mobile terminal fixes by @amirx011 in https://github.com/amirx011/Darky-Android/pull/1\n* fix: handle newer apksigner output and fuzz findings by @amirx011 in https://github.com/amirx011/Darky-Android/pull/12\n* docs: update download badge for roothub and root-hub URL by @amirx011 in https://github.com/amirx011/Darky-Android/pull/13\n* fix(sbom): add deterministic serial number for attestations by @amirx011 in https://github.com/amirx011/Darky-Android/pull/14\n* chore: ignore internal security roadmap and review docs by @amirx011 in https://github.com/amirx011/Darky-Android/pull/15\n* fix(security): resolve code scanning and dependency alerts by @amirx011 in https://github.com/amirx011/Darky-Android/pull/16\n* chore(deps): bump actions/cache from 4.3.0 to 6.1.0 by @dependabot[bot] in https://github.com/amirx011/Darky-Android/pull/7\n* chore(deps): bump actions/setup-java from 4.9.1 to 6.3.0 by @dependabot[bot] in https://github.com/amirx011/Darky-Android/pull/8\n* chore(deps): bump android-actions/setup-android from 3.2.2 to 4.0.4 by @dependabot[bot] in https://github.com/amirx011/Darky-Android/pull/9\n* chore(deps): bump actions/upload-artifact from 4.6.2 to 7.0.2 by @dependabot[bot] in https://github.com/amirx011/Darky-Android/pull/10\n* chore(deps): bump actions/download-artifact from 4.3.0 to 8.0.2 by @dependabot[bot] in https://github.com/amirx011/Darky-Android/pull/11\n* chore(deps): bump the cargo-patch group across 1 directory with 2 updates by @dependabot[bot] in https://github.com/amirx011/Darky-Android/pull/2\n* chore(deps): bump base64 from 0.22.1 to 0.23.1 by @dependabot[bot] in https://github.com/amirx011/Darky-Android/pull/3\n* chore(deps): bump resvg from 0.50.0 to 0.51.0 by @dependabot[bot] in https://github.com/amirx011/Darky-Android/pull/4\n* chore(deps): bump pollster from 0.4.0 to 1.0.3 by @dependabot[bot] in https://github.com/amirx011/Darky-Android/pull/5\n* chore(deps): bump wgpu from 30.0.2 to 31.0.1 by @dependabot[bot] in https://github.com/amirx011/Darky-Android/pull/6\n* chore(deps): merge remaining Dependabot dependency updates by @amirx011 in https://github.com/amirx011/Darky-Android/pull/17\n\n## New Contributors\n* @amirx011 made their first contribution in https://github.com/amirx011/Darky-Android/pull/1\n* @dependabot[bot] made their first contribution in https://github.com/amirx011/Darky-Android/pull/7\n\n**Full Changelog**: https://github.com/amirx011/Darky-Android/compare/v1.0.0...v1.0.1\n\n## Verification\n\n### APK signing certificate SHA-256\n\n- `arm64-v8a`: `19287981695df7a818205148977c529c5fcd15590413115b6be137ec666afdc9`\n- `x86_64`: `19287981695df7a818205148977c529c5fcd15590413115b6be137ec666afdc9`\n\n### Verify a download\n\n```sh\nsha256sum -c SHA256SUMS\napksigner verify --print-certs darky-android-1.0.1-arm64-v8a.apk\ngh attestation verify darky-android-1.0.1-arm64-v8a.apk --repo amirx011/Darky-Android\n```\n\nThe CycloneDX SBOMs and the guest rootfs CVE scan are retained as artifacts on the workflow run.\n\n",
           "assets": [
             {
-              "name": "darky-0.5.0-1-1-aarch64.eopkg",
-              "size": 4086851,
-              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.0/darky-0.5.0-1-1-aarch64.eopkg"
+              "name": "darky-android-1.0.1-arm64-v8a.apk",
+              "size": 87201541,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v1.0.1/darky-android-1.0.1-arm64-v8a.apk"
             },
             {
-              "name": "darky-0.5.0-1-1-x86_64.eopkg",
-              "size": 4611763,
-              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.0/darky-0.5.0-1-1-x86_64.eopkg"
-            },
-            {
-              "name": "darky-0.5.0-1-aarch64.gpkg.tar",
-              "size": 4771840,
-              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.0/darky-0.5.0-1-aarch64.gpkg.tar"
-            },
-            {
-              "name": "darky-0.5.0-1-aarch64.pkg.tar.zst",
-              "size": 5952910,
-              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.0/darky-0.5.0-1-aarch64.pkg.tar.zst"
-            },
-            {
-              "name": "darky-0.5.0-1-x86_64.gpkg.tar",
-              "size": 5007360,
-              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.0/darky-0.5.0-1-x86_64.gpkg.tar"
-            },
-            {
-              "name": "darky-0.5.0-1-x86_64.pkg.tar.zst",
-              "size": 6236386,
-              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.0/darky-0.5.0-1-x86_64.pkg.tar.zst"
-            },
-            {
-              "name": "darky-0.5.0-1.aarch64.rpm",
-              "size": 6052262,
-              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.0/darky-0.5.0-1.aarch64.rpm"
-            },
-            {
-              "name": "darky-0.5.0-1.x86_64.rpm",
-              "size": 6367639,
-              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.0/darky-0.5.0-1.x86_64.rpm"
-            },
-            {
-              "name": "darky-0.5.0-aarch64-linux.nar",
-              "size": 13935056,
-              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.0/darky-0.5.0-aarch64-linux.nar"
-            },
-            {
-              "name": "Darky-0.5.0-aarch64.AppImage",
-              "size": 6441480,
-              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.0/Darky-0.5.0-aarch64.AppImage"
-            },
-            {
-              "name": "darky-0.5.0-linux-aarch64.tar.gz",
-              "size": 6043857,
-              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.0/darky-0.5.0-linux-aarch64.tar.gz"
-            },
-            {
-              "name": "darky-0.5.0-linux-x86_64.tar.gz",
-              "size": 6378860,
-              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.0/darky-0.5.0-linux-x86_64.tar.gz"
-            },
-            {
-              "name": "darky-0.5.0-r0.aarch64.apk",
-              "size": 6043949,
-              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.0/darky-0.5.0-r0.aarch64.apk"
-            },
-            {
-              "name": "darky-0.5.0-r0.x86_64.apk",
-              "size": 6358774,
-              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.0/darky-0.5.0-r0.x86_64.apk"
-            },
-            {
-              "name": "darky-0.5.0-x86_64-linux.nar",
-              "size": 15398256,
-              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.0/darky-0.5.0-x86_64-linux.nar"
-            },
-            {
-              "name": "Darky-0.5.0-x86_64.AppImage",
-              "size": 6765048,
-              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.0/Darky-0.5.0-x86_64.AppImage"
-            },
-            {
-              "name": "darky-0.5.0_1.aarch64.xbps",
-              "size": 4755599,
-              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.0/darky-0.5.0_1.aarch64.xbps"
-            },
-            {
-              "name": "darky-0.5.0_1.x86_64.xbps",
-              "size": 4992953,
-              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.0/darky-0.5.0_1.x86_64.xbps"
-            },
-            {
-              "name": "darky_0.5.0_amd64.deb",
-              "size": 4614372,
-              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.0/darky_0.5.0_amd64.deb"
-            },
-            {
-              "name": "darky_0.5.0_arm64.deb",
-              "size": 4089560,
-              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.0/darky_0.5.0_arm64.deb"
+              "name": "darky-android-1.0.1-x86_64.apk",
+              "size": 89990902,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v1.0.1/darky-android-1.0.1-x86_64.apk"
             },
             {
               "name": "SHA256SUMS",
-              "size": 1889,
-              "downloadUrl": "https://github.com/amirx011/Darky/releases/download/v0.5.0/SHA256SUMS"
+              "size": 197,
+              "downloadUrl": "https://github.com/amirx011/Darky-Android/releases/download/v1.0.1/SHA256SUMS"
             }
           ]
         }
