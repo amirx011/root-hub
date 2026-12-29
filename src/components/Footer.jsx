@@ -63,11 +63,6 @@ export function Footer() {
 
         <div className="site-footer__bottom">
           <p>{t('footer.rights', { year })}</p>
-          <p className="site-footer__built">
-            {t('footer.built')}
-            <span aria-hidden="true"> · </span>
-            {t('footer.hosted')}
-          </p>
           <a className="site-footer__top-link" href="#top">
             {t('footer.top')}
             <ArrowUp size={15} />

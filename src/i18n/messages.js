@@ -2,11 +2,11 @@ export const messages = {
   meta: {
     title: 'root hub — Software with roots',
     description:
-      'Three handmade apps by @amirx011: infinit, Darky for Linux and Darky for Android. Download builds and read release notes straight from GitHub.',
+      'Three handmade apps — infinit, Darky for Linux and Darky for Android — with direct downloads and release notes from GitHub.',
   },
   a11y: {
     skip: 'Skip to content',
-    openGithub: 'Open @amirx011 on GitHub',
+    openGithub: 'Open GitHub profile',
     opensInNewTab: 'Opens on GitHub',
   },
   nav: {
@@ -28,7 +28,7 @@ export const messages = {
     released: '{name} {version}',
   },
   hero: {
-    eyebrow: 'Handmade software · by @amirx011',
+    eyebrow: 'Handmade software · built in the open',
     titleBefore: 'Software',
     titleMiddle: 'with',
     titleAccent: 'roots.',
@@ -193,8 +193,6 @@ export const messages = {
     githubProfile: 'GitHub profile',
     siteSource: 'Site source',
     rights: '© {year} root hub.',
-    built: 'Built with React & Vite.',
-    hosted: 'Hosted on GitHub Pages.',
     top: 'Back to top',
   },
 };

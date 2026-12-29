@@ -1,6 +1,6 @@
 # root hub
 
-**Software with roots.** Handmade apps by [@amirx011](https://github.com/amirx011) — direct downloads, honest release notes and source you can read.
+**Software with roots.** Handmade apps — direct downloads, honest release notes and source you can read.
 
 - **Live site:** https://amirx011.github.io/root-hub/
 - **Apps:** [Darky for Android](https://github.com/amirx011/Darky-Android) · [infinit](https://github.com/amirx011/infinit) · [Darky for Linux](https://github.com/amirx011/Darky)

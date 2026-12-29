@@ -84,12 +84,6 @@
   line-height: 1.6;
 }
 
-.site-footer__built {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.02em;
-}
-
 .site-footer__top-link {
   display: inline-flex;
   align-items: center;
