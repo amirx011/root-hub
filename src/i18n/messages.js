@@ -28,7 +28,7 @@ export const messages = {
     released: '{name} {version}',
   },
   hero: {
-    eyebrow: 'Handmade software · built in the open',
+    eyebrow: 'Open source store',
     titleBefore: 'Software',
     titleMiddle: 'with',
     titleAccent: 'roots.',
