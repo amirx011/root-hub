@@ -5,10 +5,10 @@ export const GITHUB_PROFILE = `https://github.com/${OWNER}`;
 export const SITE_REPO = `https://github.com/${OWNER}/root-hub`;
 
 /**
- * The catalogue is intentionally ordered by hand: the two featured apps share
- * the top row, with the Linux desktop terminal showcased full-width below.
- * Release data (versions, dates, files, notes) comes live from GitHub; copy
- * here is the store's own editorial description of each app.
+ * The catalogue is intentionally ordered by hand: infinit is showcased
+ * full-width first, with Darky for Linux and Darky for Android side by side
+ * below it. Release data (versions, dates, files, notes) comes live from
+ * GitHub; copy here is the store's own editorial description of each app.
  */
 export const PRODUCTS = [
 
@@ -20,7 +20,7 @@ export const PRODUCTS = [
     accent: '#6f8cff',
     tone: 'indigo',
     featured: true,
-    span: 'wide',
+    span: 'full',
     releaseLimit: 1,
     category: 'Symbolic mathematics',
     tagline: 'Exact answers. Every step.',
@@ -34,6 +34,28 @@ export const PRODUCTS = [
     media: 'images/infinit-overview.webp',
     mediaAlt:
       'infinit workbench showing a worked differential equation on desktop and phone',
+  },
+  {
+    id: 'darky',
+    repo: 'Darky',
+    name: 'Darky for Linux',
+    filterLabel: 'Darky Linux',
+    accent: '#dbe4f0',
+    tone: 'slate',
+    featured: false,
+    span: 'wide',
+    releaseLimit: 1,
+    category: 'Terminal emulator',
+    tagline: 'A Linux terminal with nothing in the way.',
+    description:
+      'Drawn entirely on the GPU in Rust: tabs that follow the shell, split panes, a command palette, scrollback search, a dozen themes across six colour families and careful right-to-left text shaping. No Electron, no WebView.',
+    features: ['wgpu canvas', 'Twelve themes', 'BiDi shaping'],
+    platforms: ['Linux'],
+    requirements: 'Linux x86_64 / aarch64',
+    license: 'GPL-3.0-or-later',
+    icon: 'images/icon-darky.webp',
+    media: 'images/darky-desktop.webp',
+    mediaAlt: 'Darky terminal window on Linux running a cargo build and git log',
   },
   {
     id: 'darky-android',
@@ -57,28 +79,6 @@ export const PRODUCTS = [
     media: 'images/darky-android-banner.webp',
     mediaAlt:
       'Darky for Android poster with two phones showing a Debian 13 terminal and the command palette',
-  },
-  {
-    id: 'darky',
-    repo: 'Darky',
-    name: 'Darky for Linux',
-    filterLabel: 'Darky Linux',
-    accent: '#dbe4f0',
-    tone: 'slate',
-    featured: false,
-    span: 'full',
-    releaseLimit: 1,
-    category: 'Terminal emulator',
-    tagline: 'A Linux terminal with nothing in the way.',
-    description:
-      'Drawn entirely on the GPU in Rust: tabs that follow the shell, split panes, a command palette, scrollback search, a dozen themes across six colour families and careful right-to-left text shaping. No Electron, no WebView.',
-    features: ['wgpu canvas', 'Twelve themes', 'BiDi shaping'],
-    platforms: ['Linux'],
-    requirements: 'Linux x86_64 / aarch64',
-    license: 'GPL-3.0-or-later',
-    icon: 'images/icon-darky.webp',
-    media: 'images/darky-desktop.webp',
-    mediaAlt: 'Darky terminal window on Linux running a cargo build and git log',
   },
 ];
 

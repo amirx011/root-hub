@@ -7,7 +7,7 @@
 
 ## What's inside
 
-- **App catalogue** — flagship cards for Darky for Android and infinit, with a full-width showcase for Darky for Linux.
+- **App catalogue** — a full-width showcase for infinit, with flagship cards for Darky for Linux and Darky for Android beneath it.
 - **Release radar** — the latest release of each app pulled from GitHub Releases, announced one per app with download dialogs that group assets by platform (Android APKs, Linux/Windows builds, checksums and SBOMs).
 - **Download dialog** — an accessible native `<dialog>` with direct GitHub asset links, file sizes and recommended Linux packages first for Darky for Linux.
 - **English-only interface** — clean left-to-right layout with no language switcher.
