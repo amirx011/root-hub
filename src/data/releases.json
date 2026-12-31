@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-29T23:20:20.551Z",
+  "syncedAt": "2026-12-31T11:13:32.711Z",
   "source": "github-releases-api",
   "products": {
     "infinit": {
-      "etag": "\"86a14221165594b3c037db00acf687b99661114aff3387cf0a687f8d4c4f58c4\"",
+      "etag": "\"bec5bce06fb728b40682535f7990d201c3d1f87afd63b162a3064022b23a2abf\"",
       "latestTag": "v1.2",
       "releases": [
         {
